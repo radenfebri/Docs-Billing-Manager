@@ -25,6 +25,16 @@ Tenant dapat menyediakan halaman publik di domain BilMan untuk pelanggan. Halama
 | Cara Bayar | Melihat informasi metode pembayaran tenant. |
 | Bantuan | Membaca FAQ atau cara meminta bantuan tenant. |
 
+## Contoh tampilan
+
+**Cek Status** meminta username PPPoE/kode billing dan nomor WhatsApp terdaftar untuk verifikasi. Screenshot ini menampilkan formulir kosong, tanpa data pelanggan.
+
+![Halaman publik Cek Status PPPoE](../assets/cek-status-portal.jpg)
+
+**Cara Bayar** menampilkan langkah pembayaran PPPoE dan pilihan panduan voucher Hotspot.
+
+![Halaman publik Cara Bayar PPPoE](../assets/cara-bayar-pppoe.jpg)
+
 ```mermaid
 flowchart LR
   A[Pelanggan membuka domain tenant] --> B{Pilih kebutuhan}
