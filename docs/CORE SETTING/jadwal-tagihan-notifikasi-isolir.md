@@ -5,14 +5,15 @@ hidden: false
 icon: fad fa-calendar-check
 metadata:
   title: Jadwal Tagihan, Pengingat, dan Isolir BilMan
-  description: Memahami pengaturan H- dan H+ untuk pembuatan tagihan, notifikasi, dan isolir tenant.
+  description: >-
+    Memahami pengaturan H- dan H+ untuk pembuatan tagihan, notifikasi, dan
+    isolir tenant.
   keywords:
     - H- tagihan
     - H+ notifikasi
     - auto isolir
     - jatuh tempo
 ---
-
 Pengaturan jadwal berada pada pengaturan tagihan tenant. **H** berarti tanggal jatuh tempo; **H-** berarti beberapa hari sebelum tanggal tersebut; **H+** berarti beberapa hari sesudahnya. Jadwal pengingat dan isolir dapat diatur terpisah.
 
 | Pengaturan | Pilihan saat ini | Arti |
@@ -41,4 +42,3 @@ flowchart LR
 - Uji pada sejumlah kecil layanan terlebih dahulu dan tinjau log/status tagihan.
 - Perhatikan bahwa layanan dapat memiliki opsi **Auto Isolir** sendiri; pengaturan global jadwal bukan berarti semua layanan otomatis ikut.
 - Periksa pengecualian tagihan, pembayaran lunas, serta status router sebelum mengandalkan otomatisasi.
-
