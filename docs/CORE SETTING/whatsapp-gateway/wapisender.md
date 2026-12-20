@@ -1,5 +1,6 @@
 ---
 title: Hubungkan Wapisender
+excerpt: Mengonfigurasi API Key dan Device Key Wapisender tenant.
 deprecated: false
 hidden: false
 icon: fad fa-3
