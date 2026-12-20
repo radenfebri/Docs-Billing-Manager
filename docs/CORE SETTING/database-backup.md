@@ -5,7 +5,9 @@ hidden: false
 icon: fad fa-database
 metadata:
   title: Backup dan Pemulihan Database BilMan
-  description: Mengunduh backup tenant, mengirim backup ke Telegram, dan menyiapkan pemulihan dengan aman.
+  description: >-
+    Mengunduh backup tenant, mengirim backup ke Telegram, dan menyiapkan
+    pemulihan dengan aman.
   keywords:
     - backup database
     - pemulihan data
@@ -13,7 +15,6 @@ metadata:
     - backup Telegram
     - backup MikroTik
 ---
-
 Menu **Backup Database** menyediakan unduhan cadangan SQL, pengiriman cadangan otomatis ke Telegram, dan pengaturan cadangan MikroTik. File cadangan berisi data penting tenant dan harus dijaga kerahasiaannya.
 
 ## Mengunduh cadangan secara manual
