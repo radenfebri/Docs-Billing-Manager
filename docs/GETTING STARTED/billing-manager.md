@@ -47,7 +47,7 @@ flowchart LR
   F --> G[Periksa tagihan dan pembukuan]
 ```
 
-Mulai dengan persiapan tenant, lalu ikuti panduan menghubungkan router sebelum membuat layanan yang terhubung ke MikroTik.
+Mulai dengan [persiapan tenant](/main/docs/spesifikasi-persyaratan), lalu ikuti panduan [menghubungkan router](/main/docs/hubungkan-billing-dengan-router) sebelum membuat layanan yang terhubung ke MikroTik.
 
 ## Catatan penggunaan
 
@@ -55,13 +55,3 @@ Mulai dengan persiapan tenant, lalu ikuti panduan menghubungkan router sebelum m
 - Beberapa halaman menampilkan cache terakhir saat router tidak tersedia. Periksa waktu sinkronisasi dan status router sebelum mengubah data jaringan.
 - Tindakan pada router memerlukan router dapat dijangkau oleh BilMan dan akun pengguna mempunyai izin yang sesuai.
 - Gunakan data contoh ketika mencoba impor CSV. Cadangkan data dan tinjau hasil pratinjau sebelum menjalankan perubahan massal.
-
-## Contoh tampilan
-
-**Cek Status** meminta username PPPoE/kode billing dan nomor WhatsApp terdaftar untuk verifikasi. Screenshot ini menampilkan formulir kosong, tanpa data pelanggan.
-
-![Halaman publik Cek Status PPPoE](https://files.readme.io/5707edbedffca76394ba0fd671a5a4ae8d09d601d6563c09b222f1f6d0c7240b-cek-status-portal.jpg)
-
-**Cara Bayar** menampilkan langkah pembayaran PPPoE dan pilihan panduan voucher Hotspot.
-
-![Halaman publik Cara Bayar PPPoE](https://files.readme.io/1432b6e120123b6e503b3c3e4f2d1420db13c65de95a2e73504d4ed91414bdc9-cara-bayar-pppoe.jpg)
