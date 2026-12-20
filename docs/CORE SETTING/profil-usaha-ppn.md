@@ -1,25 +1,44 @@
 ---
-title: Profil Usaha & PPN
+title: Profil Usaha dan Pajak
 deprecated: false
 hidden: false
-icon: fad fa-building-flag
+icon: fad fa-building
 metadata:
-  robots: index
+  title: Profil Usaha dan Pajak BilMan
+  description: Mengatur identitas usaha dan memeriksa perlakuan pajak pada tagihan.
+  keywords:
+    - profil usaha
+    - pajak
+    - PPN
+    - invoice
 ---
-Mengatur identitas usaha adalah langkah pertama yang wajib dilakukan. Identitas ini akan menempel pada halaman Client Area, kop tagihan (Invoice), dan cetakan Voucher Hotspot.
 
+Profil usaha digunakan untuk identitas tenant pada panel dan dokumen transaksi yang didukung. Isi data sesuai identitas usaha dan pastikan hanya administrator yang berwenang mengubahnya.
 
-<Image src="https://files.readme.io/0de0c24ec9206285953aeae608df59eb4874089dc2533a10aed7b4e88bac4025-image.png" align="center" framed={true} />
+## Mengatur profil
 
+1. Buka **Pengaturan** dan pilih bagian profil usaha.
+2. Perbarui nama usaha, kontak, alamat, logo, dan informasi lain yang tersedia.
+3. Simpan perubahan lalu periksa tampilan tagihan atau bukti pembayaran.
 
+## Pengaturan pajak
 
-<Image src="https://files.readme.io/4c83dd294d1bb08c112a5154c6fabc03bdd09fff1d97d079f594d0a16eb18ae6-image.png" align="center" framed={true} />
+Jika tenant menggunakan pengaturan pajak, administrator dapat menentukan status dan tarif sesuai konfigurasi yang tersedia di BilMan serta ketentuan yang berlaku bagi usahanya. Jangan menganggap seluruh paket otomatis dikenai tarif yang sama.
 
+Periksa contoh tagihan setelah tarif atau metode harga diubah. Cocokkan:
 
-1. Masuk ke menu **System** > **Settings**.
-2. Pada bagian Profil Perusahaan, lengkapi kolom:<br />- Nama Situs / Usaha: (Contoh: Jaya Net)<br />- Alamat Perusahaan: Alamat lengkap kantor/pusat operasional Anda.
-3. Mengunggah Logo:<br />- Logo Utama: Akan muncul di halaman login (Secure Access) dan Client Area.<br />- Logo Sekunder: Digunakan untuk tampilan antarmuka lainnya. (Saran: Gunakan gambar berformat transparan/PNG untuk hasil terbaik).
-4. Pengaturan Pajak (PPN):<br />- Jika usaha Anda berbadan hukum dan membebankan pajak ke pelanggan, Anda dapat menyalakan toggle VAT Enabled.<br />- Masukkan besaran pajak di kolom Persentase Pajak (Misalnya: 11%). Sistem akan otomatis menambahkannya ke dalam total tagihan.<br />- Jika harga paket internet Anda sudah bersih (flat), biarkan fitur ini dalam keadaan mati (Nonaktif).
-5. Klik tombol Simpan.
+- apakah harga paket yang dimasukkan sudah termasuk pajak atau belum;
+- nominal dasar, nominal pajak, dan total yang ditampilkan;
+- hasil yang tercetak pada invoice atau bukti pembayaran.
 
-<br />
+Jika total paket dianggap sudah termasuk pajak, komponen pajak merupakan bagian dari total tersebut. Pastikan cara hitung yang dipakai sesuai dengan opsi BilMan dan kebijakan tenant sebelum tagihan dibuat massal. Untuk keputusan perpajakan, konfirmasikan dengan pihak akuntansi tenant.
+
+```mermaid
+flowchart TD
+  A[Atur identitas dan pajak] --> B[Buat atau buka contoh tagihan]
+  B --> C{Rincian dan total sesuai?}
+  C -->|Ya| D[Lanjutkan penggunaan]
+  C -->|Tidak| E[Tinjau tarif dan harga paket]
+  E --> B
+```
+

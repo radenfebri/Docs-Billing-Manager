@@ -6,7 +6,7 @@ icon: fab fa-whatsapp
 metadata:
   robots: index
 ---
-WhatsApp Gateway digunakan untuk menghubungkan aplikasi billing dengan provider WhatsApp. Provider yang dipilih akan menjadi provider aktif untuk mengirim notifikasi tagihan, pengingat jatuh tempo, konfirmasi pembayaran, isolir otomatis, dan pesan pelanggan lainnya.
+WhatsApp Gateway menghubungkan BilMan dengan satu provider WhatsApp tenant. Setelah mengisi kredensial, uji pesan terlebih dahulu. Pengiriman otomatis hanya berjalan jika fitur, jadwal, nomor penerima, dan kondisi tagihan yang sesuai telah diatur.
 
 Pilih panduan sesuai provider yang Anda gunakan.
 
@@ -21,3 +21,15 @@ Pilih panduan sesuai provider yang Anda gunakan.
 </Grid>
 
 <br />
+
+```mermaid
+flowchart LR
+  A[Konfigurasi provider] --> B[Uji satu pesan]
+  B --> C{Pesan diterima?}
+  C -->|Ya| D[Atur template dan penerima]
+  C -->|Tidak| E[Periksa kredensial, koneksi, dan log]
+  E --> B
+  D --> F[Aktifkan notifikasi sesuai jadwal tenant]
+```
+
+Rahasiakan token, Secret Key, API Key, dan Device Key. Jangan masukkan kredensial ke screenshot atau repository.
