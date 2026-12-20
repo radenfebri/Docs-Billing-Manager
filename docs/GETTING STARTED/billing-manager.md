@@ -40,7 +40,7 @@ flowchart LR
   F --> G[Periksa tagihan dan pembukuan]
 ```
 
-Mulai dengan [persiapan tenant](/main/docs/spesifikasi-persyaratan), lalu ikuti panduan [menghubungkan router](/main/docs/hubungkan-billing-dengan-router) sebelum membuat layanan yang terhubung ke MikroTik.
+Mulai dengan [persiapan tenant](/docs/spesifikasi-persyaratan), lalu ikuti panduan [menghubungkan router](/docs/hubungkan-billing-dengan-router) sebelum membuat layanan yang terhubung ke MikroTik.
 
 ## Catatan penggunaan
 

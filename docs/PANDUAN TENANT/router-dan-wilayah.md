@@ -22,7 +22,7 @@ Menu **Router** menyimpan koneksi perangkat jaringan tenant. Menu **Wilayah** me
 3. Simpan lalu jalankan **Sync/Test Koneksi** yang tersedia.
 4. Pastikan status koneksi dan waktu sinkronisasi sudah sesuai sebelum menjalankan perubahan layanan.
 
-Jangan mengubah host/port tanpa memastikan rute jaringan dan firewall. Untuk petunjuk jaringan, lihat [panduan koneksi router](/main/docs/hubungkan-billing-dengan-router).
+Jangan mengubah host/port tanpa memastikan rute jaringan dan firewall. Untuk petunjuk jaringan, lihat [panduan koneksi router](/docs/hubungkan-billing-dengan-router).
 
 ## Membuat wilayah
 
