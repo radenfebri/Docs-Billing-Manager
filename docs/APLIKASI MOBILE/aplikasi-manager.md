@@ -5,14 +5,15 @@ hidden: false
 icon: fad fa-mobile-screen-button
 metadata:
   title: Aplikasi BilMan untuk Manager
-  description: Cara menggunakan aplikasi manager, menyegarkan data, dan memindai QR login website.
+  description: >-
+    Cara menggunakan aplikasi manager, menyegarkan data, dan memindai QR login
+    website.
   keywords:
     - aplikasi manager
     - BilMan mobile
     - QR website
     - sesi perangkat
 ---
-
 Aplikasi manager memberi akses ke fitur tenant yang diizinkan untuk akun, seperti ringkasan, tagihan, layanan, dan menu operasional. Menu yang tampil mengikuti peran pengguna dan ukuran layar.
 
 ## Masuk dan akses fitur
@@ -41,4 +42,3 @@ flowchart LR
 ```
 
 Jika QR telah kedaluwarsa, minta website menampilkan QR baru. Jika kamera tidak terbuka, periksa izin aplikasi pada Pengaturan Android. Jika sesi perangkat dicabut administrator, login ulang diperlukan.
-
