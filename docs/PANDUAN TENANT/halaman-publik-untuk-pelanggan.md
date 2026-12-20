@@ -48,3 +48,5 @@ flowchart LR
 
 Pastikan tautan yang dibagikan memakai domain resmi tenant. Jangan meminta pelanggan mengirim password melalui halaman bantuan. Jika status pembayaran belum berubah, minta kode tagihan atau transaksi melalui kanal privat tenant; jangan minta data pelanggan lain.
 
+Langkah checkout pelanggan dijelaskan pada [Pembayaran Publik PPPoE dan Hotspot](/docs/pembayaran-publik-pppoe-hotspot). Untuk mengatur provider dan callback tenant, lihat [Payment Gateway](/docs/payment-gateway).
+

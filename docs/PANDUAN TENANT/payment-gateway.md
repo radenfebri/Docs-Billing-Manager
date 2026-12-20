@@ -61,6 +61,8 @@ flowchart TD
 
 Provider dapat mengirim callback ulang. BilMan mengecek ulang status invoice sebelum menyelesaikan pembayaran. Jangan membuat catatan lunas kedua hanya karena notifikasi callback dikirim lebih dari sekali.
 
+Untuk langkah yang dilihat pelanggan pada website—membayar invoice PPPoE atau membeli voucher Hotspot—lihat [Pembayaran Publik PPPoE dan Hotspot](/docs/pembayaran-publik-pppoe-hotspot). Link publik dan nomor transaksi sebaiknya dikirim secara privat ke pelanggan yang tepat.
+
 ## Rahasia dan hak akses
 
 - Simpan API Key, Private Key, Secret Key, dan Bearer Token hanya pada form pengaturan yang berwenang.

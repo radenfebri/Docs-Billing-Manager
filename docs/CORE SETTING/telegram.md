@@ -44,6 +44,8 @@ Jangan menaruh bot token di chat group atau membagikan URL webhook hasil generat
 
 BilMan hanya memproses command group dari tipe group/supergroup dengan ID yang sama persis dengan **ID Group** yang disimpan. Pesan dari group lain diabaikan. Daftar command yang tersedia dapat meliputi pemeriksaan PPPoE/perangkat/voucher, pembayaran, generate tagihan, isolir manual, restart, dan laporan status. Command yang mengubah layanan atau pembayaran harus dipakai hanya oleh anggota group yang berwenang.
 
+Notifikasi sesi PPPoE up/down dan Hotspot login/logout berasal dari script RouterOS, bukan dari Sender Bot pelanggan. Cara memasang event script dan memeriksanya dijelaskan pada [Script Event PPPoE, Hotspot, dan Telegram](/docs/script-event-pppoe-hotspot).
+
 ## Mengatur Sender Bot untuk pelanggan
 
 1. Buat bot kedua melalui BotFather agar token dan akses notifikasi pelanggan terpisah dari Group Bot.
