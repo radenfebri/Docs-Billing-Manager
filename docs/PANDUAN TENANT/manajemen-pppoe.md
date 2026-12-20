@@ -1,0 +1,50 @@
+---
+title: Manajemen PPPoE
+excerpt: Mengelola akun PPPoE, profil layanan, status, dan isolir manual.
+deprecated: false
+hidden: false
+icon: fad fa-house-chimney
+metadata:
+  robots: index
+---
+Halaman PPPoE dipakai untuk melihat akun pelanggan dan mengelola layanan yang terhubung ke router. Sebelum melakukan perubahan router, pastikan router dan profil yang dipilih benar.
+
+## Membuat atau mengubah pelanggan
+
+1. Buka **Services → PPPoE** atau menu PPPoE tenant.
+2. Tambahkan pelanggan atau buka aksi edit pada baris yang sesuai.
+3. Isi username layanan, data pelanggan, router, profil PPPoE, wilayah, dan informasi lain yang tersedia.
+4. Simpan dan periksa hasilnya pada tabel BilMan serta router.
+
+Nama menu dapat tampil berbeda berdasarkan ukuran layar dan izin role. Jika profil tidak tersedia, buat atau sinkronkan profil PPPoE terlebih dahulu.
+
+## Aksi layanan
+
+| Aksi | Dampak |
+| --- | --- |
+| Edit | Mengubah data pelanggan atau konfigurasi layanan. Periksa router/profil sebelum menyimpan. |
+| Aktifkan/nonaktifkan | Mengubah status akun PPPoE sesuai dukungan integrasi. Status aktif akun berbeda dari status pembayaran. |
+| Isolir/buka isolir | Meminta BilMan menerapkan atau menghapus pembatasan layanan manual pada router. Ikon aksi berubah mengikuti status. |
+| Hapus | Menghapus data layanan sesuai konfirmasi di aplikasi. Periksa dampaknya pada tagihan dan router sebelum menyetujui. |
+
+Isolir manual bukan pengganti pengaturan otomatis. Jika layanan dibuka dari isolir, pastikan status pembayaran dan konfigurasi router memang sudah sesuai. Gunakan konfirmasi BilMan untuk memeriksa pelanggan yang akan terdampak.
+
+## Alur edit PPPoE
+
+```mermaid
+flowchart LR
+  A[Buka Services PPPoE] --> B[Cari pelanggan dan cek router]
+  B --> C[Pilih Edit]
+  C --> D[Tinjau wilayah, username, profil, billing, jatuh tempo]
+  D --> E[Periksa status, auto-isolir, diskon, WA, dan catatan]
+  E --> F[Simpan perubahan]
+  F --> G[Periksa hasil di tabel dan router]
+```
+
+Pada form edit, router layanan tidak dapat diganti dari form ini. Jika perlu memindahkan layanan ke router lain, gunakan alur yang disediakan administrator tenant; jangan mengubah data router secara manual untuk melewati validasi.
+
+Perubahan **username**, **password**, **profil**, **status aktif**, dan **auto-isolir** dapat memengaruhi koneksi pelanggan. Pastikan data yang diketik benar sebelum menyimpan.
+
+## Impor pelanggan PPPoE
+
+Gunakan menu CSV PPPoE dan template yang disediakan pada halaman tersebut. Batas file untuk impor pelanggan PPPoE adalah **5 MB**. Router harus tersambung untuk operasi impor yang mengubah akun router. Impor dapat berjalan sebagai proses latar belakang; tunggu status selesai dan tinjau baris yang gagal sebelum mengulang.
