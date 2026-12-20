@@ -18,6 +18,10 @@ Menu **Pengaturan → Payment Gateway** menyimpan satu provider aktif tenant. Pr
 
 ## Alur konfigurasi
 
+Contoh tampilan ini menggunakan mode Sandbox dan ID DOKU dummy. Isi kredensial di BilMan tenant Anda sendiri; jangan membagikan screenshot yang menampilkan key atau token.
+
+![Pengaturan Payment Gateway dengan provider DOKU](https://raw.githubusercontent.com/radenfebri/Docs-Billing-Manager/v2.5.21/.github/docs-assets/steps/payment-gateway-config-example.jpg)
+
 ```mermaid
 flowchart TD
   A[Siapkan akun provider tenant] --> B[Buka Pengaturan Payment Gateway]

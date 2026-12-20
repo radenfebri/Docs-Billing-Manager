@@ -24,6 +24,14 @@ Halaman PPPoE dipakai untuk melihat akun pelanggan dan mengelola layanan yang te
 
 Nama menu dapat tampil berbeda berdasarkan ukuran layar dan izin role. Jika profil tidak tersedia, buat atau sinkronkan profil PPPoE terlebih dahulu.
 
+## Contoh form tambah dan edit
+
+Form tambah memakai field yang sama dengan form edit. Pada edit, BilMan memuat nilai akun yang tersimpan; password tetap ditampilkan tersamarkan. Screenshot edit di bawah memakai data uji.
+
+![Form tambah PPPoE dengan field kosong](https://raw.githubusercontent.com/radenfebri/Docs-Billing-Manager/v2.5.21/.github/docs-assets/steps/pppoe-form-example.jpg)
+
+![Form edit PPPoE dengan data uji](https://raw.githubusercontent.com/radenfebri/Docs-Billing-Manager/v2.5.21/.github/docs-assets/steps/pppoe-edit-example.jpg)
+
 ## Aksi layanan
 
 | Aksi | Dampak |

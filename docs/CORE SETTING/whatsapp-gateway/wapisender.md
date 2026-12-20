@@ -23,6 +23,8 @@ Gunakan panduan ini jika tenant memilih Wapisender. Pastikan akun dan device pen
 4. Simpan lalu gunakan aksi uji koneksi/pesan jika tersedia.
 5. Uji pengiriman ke nomor internal tenant sebelum mengirim notifikasi atau blast ke pelanggan.
 
+![Form Wapisender di BilMan dengan API Key dan Device Key belum diisi](https://raw.githubusercontent.com/radenfebri/Docs-Billing-Manager/v2.5.21/.github/docs-assets/steps/whatsapp-wapisender-config.jpg)
+
 ```mermaid
 flowchart LR
   A[Siapkan device di Wapisender] --> B[Salin API Key dan Device Key]

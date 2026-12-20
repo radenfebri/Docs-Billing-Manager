@@ -16,6 +16,10 @@ metadata:
 
 Halaman GenieACS menampilkan data perangkat yang diterima dari integrasi dan cache tenant. Gunakan **Sync** untuk meminta data terbaru. Jika server GenieACS atau perangkat belum mengirim data, nilai dapat kosong atau tertinggal.
 
+Screenshot berikut menunjukkan posisi ringkasan, pencarian, dan filter perangkat. Pencarian contoh sengaja tidak menemukan perangkat agar identitas serial dan akun tidak ikut dipublikasikan.
+
+![Daftar perangkat GenieACS dan filter pencarian](https://raw.githubusercontent.com/radenfebri/Docs-Billing-Manager/v2.5.21/.github/docs-assets/steps/genieacs-device-list.jpg)
+
 ## Membaca nilai RX
 
 BilMan menampilkan RX dalam dBm dan memberi warna sebagai petunjuk pemeriksaan. Ambang berikut adalah label yang digunakan tabel BilMan saat ini:
