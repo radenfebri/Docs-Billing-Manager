@@ -5,7 +5,9 @@ hidden: false
 icon: fab fa-telegram
 metadata:
   title: Integrasi Telegram BilMan
-  description: Menyiapkan bot group, bot pemberitahuan pelanggan, alamat webhook, dan backup Telegram.
+  description: >-
+    Menyiapkan bot group, bot pemberitahuan pelanggan, alamat webhook, dan
+    backup Telegram.
   keywords:
     - Telegram Bot
     - webhook Telegram
@@ -13,7 +15,6 @@ metadata:
     - notifikasi Telegram
     - backup Telegram
 ---
-
 BilMan menyediakan dua kegunaan bot Telegram yang dikonfigurasi pada **Pengaturan → Telegram**:
 
 | Bot | Tujuan | Pengaturan utama |
