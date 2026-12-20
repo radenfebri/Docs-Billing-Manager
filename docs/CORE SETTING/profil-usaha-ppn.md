@@ -12,7 +12,6 @@ metadata:
     - PPN
     - invoice
 ---
-
 Profil usaha digunakan untuk identitas tenant pada panel dan dokumen transaksi yang didukung. Isi data sesuai identitas usaha dan pastikan hanya administrator yang berwenang mengubahnya.
 
 ## Mengatur profil
@@ -41,4 +40,3 @@ flowchart TD
   C -->|Tidak| E[Tinjau tarif dan harga paket]
   E --> B
 ```
-
