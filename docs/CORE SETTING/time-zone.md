@@ -11,6 +11,19 @@ metadata:
     - jadwal penagihan
     - Asia Jakarta
 ---
+---
+title: Zona Waktu
+deprecated: false
+hidden: false
+icon: fad fa-clock
+metadata:
+  title: Zona Waktu dan Jadwal BilMan
+  description: Memilih zona waktu tenant dan memeriksa jadwal penagihan.
+  keywords:
+    - zona waktu
+    - jadwal penagihan
+    - Asia Jakarta
+---
 
 Zona waktu berpengaruh pada tanggal tagihan, jatuh tempo, jadwal notifikasi, dan waktu aktivitas yang ditampilkan. Pilih zona waktu sesuai lokasi operasional tenant sebelum mengaktifkan jadwal otomatis.
 
