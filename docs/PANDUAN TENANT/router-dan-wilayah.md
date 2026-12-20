@@ -5,6 +5,22 @@ hidden: false
 icon: fad fa-router
 metadata:
   title: Manajemen Router dan Wilayah BilMan
+  description: >-
+    Menambah router, menjalankan sinkronisasi, dan mengelompokkan pelanggan
+    berdasarkan wilayah.
+  keywords:
+    - router
+    - sinkronisasi
+    - wilayah
+    - pelanggan
+---
+---
+title: Router dan Wilayah
+deprecated: false
+hidden: false
+icon: fad fa-router
+metadata:
+  title: Manajemen Router dan Wilayah BilMan
   description: Menambah router, menjalankan sinkronisasi, dan mengelompokkan pelanggan berdasarkan wilayah.
   keywords:
     - router
