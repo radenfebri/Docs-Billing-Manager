@@ -5,7 +5,9 @@ hidden: false
 icon: fad fa-credit-card
 metadata:
   title: Pengaturan Payment Gateway BilMan
-  description: Menghubungkan penyedia pembayaran, menerima pemberitahuan transaksi, dan mencocokkan status pembayaran tenant.
+  description: >-
+    Menghubungkan penyedia pembayaran, menerima pemberitahuan transaksi, dan
+    mencocokkan status pembayaran tenant.
   keywords:
     - payment gateway
     - iPaymu
@@ -14,7 +16,6 @@ metadata:
     - PayHook
     - callback pembayaran
 ---
-
 Menu **Pengaturan → Payment Gateway** menghubungkan BilMan dengan penyedia pembayaran online. BilMan memakai satu penyedia aktif pada pengaturan tenant. Penyedia dan kolom yang tampil dapat berbeda menurut versi aplikasi. Callback adalah pemberitahuan otomatis dari penyedia kepada BilMan setelah status pembayaran berubah.
 
 ## Persiapan dan konfigurasi
@@ -92,4 +93,3 @@ Transaksi pembayaran yang masih aktif dapat dipakai kembali saat pelanggan membu
 - [ ] Transaksi uji mengarah ke tagihan dan nominal yang benar.
 - [ ] Pemberitahuan pembayaran terverifikasi, tagihan berubah satu kali menjadi lunas, dan pembukuan sesuai.
 - [ ] Pengguna tenant tahu cara memeriksa transaksi tertunda tanpa mengulang pembayaran.
-
