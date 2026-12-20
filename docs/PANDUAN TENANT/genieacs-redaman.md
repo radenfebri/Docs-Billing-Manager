@@ -16,9 +16,15 @@ metadata:
 
 Halaman GenieACS menampilkan data perangkat yang diterima dari integrasi dan cache tenant. Gunakan **Sync** untuk meminta data terbaru. Jika server GenieACS atau perangkat belum mengirim data, nilai dapat kosong atau tertinggal.
 
-Screenshot berikut menunjukkan posisi ringkasan, pencarian, dan filter perangkat. Pencarian contoh sengaja tidak menemukan perangkat agar identitas serial dan akun tidak ikut dipublikasikan.
+## Membuka dan mencari perangkat
 
-![Daftar perangkat GenieACS dan filter pencarian](https://raw.githubusercontent.com/radenfebri/Docs-Billing-Manager/v2.5.21/.github/docs-assets/steps/genieacs-device-list.jpg)
+1. Buka **GenieACS → Devices** dan periksa ringkasan status serta waktu sinkronisasi terakhir.
+2. Tekan **Sync** untuk meminta data terbaru, lalu gunakan pencarian atau filter server, status, dan PON.
+3. Pilih perangkat yang sesuai untuk melihat detail atau menjalankan aksi yang diperlukan.
+
+Screenshot berikut menunjukkan lokasi ringkasan, pencarian, dan filter. Kata pencarian contoh tidak cocok dengan perangkat mana pun, sehingga serial dan akun pelanggan tidak tampil.
+
+![Langkah 1–2: ringkasan perangkat GenieACS serta pencarian dan filter](https://raw.githubusercontent.com/radenfebri/Docs-Billing-Manager/v2.5.21/.github/docs-assets/steps/genieacs-device-list.jpg)
 
 ## Membaca nilai RX
 

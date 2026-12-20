@@ -18,9 +18,17 @@ Menu **Pengaturan → Payment Gateway** menyimpan satu provider aktif tenant. Pr
 
 ## Alur konfigurasi
 
-Contoh tampilan ini menggunakan mode Sandbox dan ID DOKU dummy. Isi kredensial di BilMan tenant Anda sendiri; jangan membagikan screenshot yang menampilkan key atau token.
+1. Siapkan akun provider pembayaran tenant.
+2. Buka **Pengaturan → Payment Gateway**, lalu pilih provider yang akan digunakan.
+3. Pilih **Sandbox** saat menguji jika tersedia, lalu isi field kredensial di BilMan. Screenshot contoh menunjukkan DOKU Sandbox dengan Client ID dummy; Secret Key sengaja tidak diisi.
 
-![Pengaturan Payment Gateway dengan provider DOKU](https://raw.githubusercontent.com/radenfebri/Docs-Billing-Manager/v2.5.21/.github/docs-assets/steps/payment-gateway-config-example.jpg)
+   ![Langkah 3: pengaturan DOKU Sandbox dengan ID contoh dan tanpa secret](https://raw.githubusercontent.com/radenfebri/Docs-Billing-Manager/v2.5.21/.github/docs-assets/steps/payment-gateway-config-example.jpg)
+
+4. Salin callback URL dari BilMan dan atur callback serta whitelist di dashboard provider bila diminta.
+5. Simpan pengaturan, lalu uji transaksi kecil pada Sandbox jika tersedia.
+6. Periksa callback dan status tagihan sebelum mengaktifkan kredensial Production.
+
+Jangan membagikan screenshot yang menampilkan key atau token.
 
 ```mermaid
 flowchart TD

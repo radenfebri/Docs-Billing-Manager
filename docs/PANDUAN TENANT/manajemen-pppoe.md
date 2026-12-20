@@ -17,20 +17,21 @@ Halaman PPPoE dipakai untuk melihat akun pelanggan dan mengelola layanan yang te
 
 ## Membuat atau mengubah pelanggan
 
-1. Buka **Services → PPPoE** atau menu PPPoE tenant.
-2. Tambahkan pelanggan atau buka aksi edit pada baris yang sesuai.
-3. Isi username layanan, data pelanggan, router, profil PPPoE, wilayah, dan informasi lain yang tersedia.
-4. Simpan dan periksa hasilnya pada tabel BilMan serta router.
+1. Buka **Services → PPPoE** atau menu PPPoE tenant. Gunakan kolom pencarian dan filter router/wilayah bila perlu. Screenshot memakai kata pencarian contoh yang tidak cocok dengan pelanggan mana pun.
+
+   ![Langkah 1: daftar PPPoE dan filter pencarian](https://raw.githubusercontent.com/radenfebri/Docs-Billing-Manager/v2.5.21/.github/docs-assets/steps/pppoe-list-example.jpg)
+
+2. Untuk pelanggan baru, pilih **Tambah**. Form tambah dimulai dengan field kosong.
+
+   ![Langkah 2: form tambah PPPoE](https://raw.githubusercontent.com/radenfebri/Docs-Billing-Manager/v2.5.21/.github/docs-assets/steps/pppoe-form-example.jpg)
+
+3. Untuk mengubah pelanggan, cari baris yang sesuai lalu pilih ikon edit. Form edit memuat data tersimpan; password tetap tersamarkan. Screenshot berikut memakai data uji.
+
+   ![Langkah 3: form edit PPPoE dengan data uji](https://raw.githubusercontent.com/radenfebri/Docs-Billing-Manager/v2.5.21/.github/docs-assets/steps/pppoe-edit-example.jpg)
+
+4. Periksa username layanan, data pelanggan, router, profil PPPoE, wilayah, dan informasi lain yang tersedia. Simpan lalu pastikan hasilnya pada tabel BilMan dan router.
 
 Nama menu dapat tampil berbeda berdasarkan ukuran layar dan izin role. Jika profil tidak tersedia, buat atau sinkronkan profil PPPoE terlebih dahulu.
-
-## Contoh form tambah dan edit
-
-Form tambah memakai field yang sama dengan form edit. Pada edit, BilMan memuat nilai akun yang tersimpan; password tetap ditampilkan tersamarkan. Screenshot edit di bawah memakai data uji.
-
-![Form tambah PPPoE dengan field kosong](https://raw.githubusercontent.com/radenfebri/Docs-Billing-Manager/v2.5.21/.github/docs-assets/steps/pppoe-form-example.jpg)
-
-![Form edit PPPoE dengan data uji](https://raw.githubusercontent.com/radenfebri/Docs-Billing-Manager/v2.5.21/.github/docs-assets/steps/pppoe-edit-example.jpg)
 
 ## Aksi layanan
 
