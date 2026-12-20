@@ -1,8 +1,6 @@
 ---
 title: GenieACS dan Nilai Redaman
-excerpt: >-
-  Panduan sinkronisasi perangkat, pemeriksaan RX, dan pengelolaan server
-  GenieACS.
+excerpt: Memahami status perangkat GenieACS dan indikator RX pada tabel perangkat.
 deprecated: false
 hidden: false
 icon: fad fa-3
