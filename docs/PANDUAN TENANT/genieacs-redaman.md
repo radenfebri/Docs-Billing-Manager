@@ -14,7 +14,7 @@ metadata:
     - RX dBm
 ---
 
-Halaman GenieACS menampilkan data perangkat yang diterima dari integrasi dan cache tenant. Gunakan **Sync** untuk meminta data terbaru. Jika server GenieACS atau perangkat belum mengirim data, nilai dapat kosong atau tertinggal.
+Halaman GenieACS menampilkan data perangkat yang diterima dari server GenieACS dan salinan terakhir yang disimpan BilMan. Gunakan **Sync** untuk meminta pembaruan. Jika server GenieACS atau perangkat belum mengirim data, sebagian nilai dapat kosong atau belum terbaru.
 
 ## Membuka dan mencari perangkat
 
@@ -55,7 +55,7 @@ Jika PPPoE pelanggan belum terhubung dengan perangkat, cocokkan username PPP dan
 
 ## Alur server dan perangkat
 
-Pada **Server GenieACS**, tenant yang memiliki izin dapat menambah atau mengubah nama server, router terkait, Base URL, jenis autentikasi, dan kredensial. Simpan lalu lakukan refresh untuk memeriksa koneksi. Jangan menaruh kredensial GenieACS dalam catatan umum.
+Pada **Server GenieACS**, pengguna dengan izin dapat menambah atau mengubah nama server, router, alamat dasar NBI API, jenis login, dan kredensial. Gunakan alamat yang diberikan administrator GenieACS. Simpan lalu pilih **Refresh** untuk memeriksa koneksi. Jangan menaruh kredensial GenieACS dalam catatan umum.
 
 ```mermaid
 flowchart TD

@@ -5,7 +5,7 @@ hidden: false
 icon: fad fa-credit-card
 metadata:
   title: Pengaturan Payment Gateway BilMan
-  description: Menghubungkan provider pembayaran, callback, dan rekonsiliasi transaksi tenant.
+  description: Menghubungkan penyedia pembayaran, menerima pemberitahuan transaksi, dan mencocokkan status pembayaran tenant.
   keywords:
     - payment gateway
     - iPaymu
@@ -15,53 +15,51 @@ metadata:
     - callback pembayaran
 ---
 
-Menu **Pengaturan → Payment Gateway** menghubungkan BilMan dengan provider pembayaran online. BilMan menyimpan satu provider aktif pada pengaturan tenant. Provider dan field yang tampil dapat berbeda menurut versi aplikasi.
+Menu **Pengaturan → Payment Gateway** menghubungkan BilMan dengan penyedia pembayaran online. BilMan memakai satu penyedia aktif pada pengaturan tenant. Penyedia dan kolom yang tampil dapat berbeda menurut versi aplikasi. Callback adalah pemberitahuan otomatis dari penyedia kepada BilMan setelah status pembayaran berubah.
 
 ## Persiapan dan konfigurasi
 
-1. Pastikan tenant memiliki akun provider dan kredensial API yang benar.
+1. Pastikan tenant memiliki akun penyedia dan kunci API yang benar.
 2. Buka **Pengaturan → Payment Gateway** dengan akun yang memiliki `settings_payment_gateway.update`.
-3. Pilih provider. Untuk iPaymu, Tripay, atau DOKU, pilih mode Sandbox selama pengujian jika mode tersebut tersedia.
-4. Isi hanya field yang diminta oleh provider. Field umum BilMan:
+3. Pilih penyedia pembayaran. Untuk iPaymu, Tripay, atau DOKU, pilih mode Sandbox (uji coba) selama pengujian jika pilihan itu tersedia.
+4. Isi hanya kolom yang diminta penyedia. Kolom umum di BilMan:
 
-| Provider | Field di BilMan |
+| Penyedia | Kolom di BilMan |
 | --- | --- |
 | iPaymu | Virtual Account (VA) dan API Key. |
 | Tripay | Merchant Code, API Key, dan Private Key. |
 | DOKU | Client ID dan Secret Key. |
-| PayHook | Bearer Token. Form PayHook tidak memakai selector sandbox/production seperti provider lainnya. |
+| PayHook | Bearer Token. Form PayHook tidak menyediakan pilihan mode uji/Production seperti penyedia lainnya. |
 
-5. Salin **Callback URL** yang ditampilkan BilMan dan daftarkan pada dashboard provider bila diwajibkan.
-6. Tambahkan IP ke whitelist provider hanya bila diminta oleh dokumentasi provider.
+5. Jika diminta penyedia, salin nilai **Callback URL** yang ditampilkan di pengaturan tenant lalu daftarkan pada panel penyedia. Nilai ini dibuat khusus untuk tenant; jangan menyalin alamat dari dokumentasi atau tenant lain.
+6. Tambahkan alamat IP ke daftar yang diizinkan penyedia hanya jika diminta oleh petunjuk resminya.
 7. Simpan pengaturan, lalu buat transaksi uji yang aman.
-8. Pastikan halaman provider dan BilMan menunjukkan referensi, jumlah, serta status yang sama.
-
-Jangan menyalin URL callback dari contoh lain. Gunakan nilai yang dibuat untuk tenant dan versi aplikasi Anda.
+8. Pastikan panel penyedia dan BilMan menunjukkan nomor rujukan, nominal, serta status yang sama.
 
 ```mermaid
 flowchart TD
-  A[Siapkan akun dan kredensial provider] --> B[Pilih provider aktif di BilMan]
-  B --> C[Isi kredensial dan mode uji]
-  C --> D[Salin callback URL BilMan ke provider]
+  A[Siapkan akun dan kunci akses penyedia] --> B[Pilih penyedia aktif di BilMan]
+  B --> C[Isi kunci dan mode uji]
+  C --> D[Daftarkan nilai callback dari pengaturan tenant]
   D --> E[Uji transaksi dengan nominal aman]
-  E --> F{Callback terverifikasi dan invoice sesuai?}
+  E --> F{Pemberitahuan terverifikasi dan tagihan sesuai?}
   F -->|Ya| G[Tinjau konfigurasi sebelum production]
-  F -->|Tidak| H[Periksa signature, referensi, nominal, dan log]
+  F -->|Tidak| H[Periksa tanda tangan digital, nomor rujukan, nominal, dan catatan]
   H --> E
 ```
 
 ## Apa yang terjadi saat pelanggan membayar
 
-1. Pelanggan membuka link tagihan dan memilih kanal pembayaran yang tersedia.
-2. BilMan membuat percobaan pembayaran dan mengirim permintaan ke provider.
-3. Provider menampilkan instruksi pembayaran atau halaman checkout.
-4. Setelah provider menerima pembayaran, provider mengirim callback ke BilMan.
-5. BilMan memvalidasi callback sesuai provider, mencocokkan referensi invoice, lalu memproses tagihan.
+1. Pelanggan membuka tautan tagihan dan memilih metode pembayaran yang tersedia.
+2. BilMan meminta penyedia membuat transaksi pembayaran.
+3. Penyedia menampilkan instruksi atau halaman pembayaran.
+4. Setelah pembayaran diterima, penyedia memberi tahu BilMan tentang statusnya. Pemberitahuan ini disebut callback.
+5. BilMan memeriksa pemberitahuan, mencocokkan nomor rujukan tagihan, lalu memperbarui status tagihan.
 6. Status tagihan, status layanan yang relevan, pemberitahuan, dan pembukuan diperbarui oleh proses BilMan.
 
-Provider dapat mengirim callback ulang. BilMan mengecek ulang status invoice sebelum menyelesaikan pembayaran. Jangan membuat catatan lunas kedua hanya karena notifikasi callback dikirim lebih dari sekali.
+Penyedia dapat mengirim pemberitahuan yang sama lebih dari sekali. BilMan memeriksa status tagihan sebelum menyelesaikan pembayaran. Jangan mencatat pembayaran kedua hanya karena pemberitahuan dikirim ulang.
 
-Untuk langkah yang dilihat pelanggan pada website—membayar invoice PPPoE atau membeli voucher Hotspot—lihat [Pembayaran Publik PPPoE dan Hotspot](/docs/pembayaran-publik-pppoe-hotspot). Link publik dan nomor transaksi sebaiknya dikirim secara privat ke pelanggan yang tepat.
+Untuk langkah yang dilihat pelanggan saat membayar tagihan PPPoE atau membeli voucher Hotspot, lihat [Pembayaran Publik PPPoE dan Hotspot](/docs/pembayaran-publik-pppoe-hotspot). Bagikan tautan tagihan dan nomor transaksi secara pribadi kepada pelanggan yang tepat.
 
 ## Rahasia dan hak akses
 
@@ -69,29 +67,29 @@ Untuk langkah yang dilihat pelanggan pada website—membayar invoice PPPoE atau 
 - Jangan letakkan kredensial dalam screenshot, log yang dibagikan, pesan pelanggan, atau repository Git.
 - Batasi `settings_payment_gateway.update` kepada role yang benar-benar mengelola pembayaran.
 - Gunakan kredensial terpisah antara Sandbox dan Production.
-- Setelah berpindah ke Production, lakukan satu transaksi terkontrol dan cocokkan status pada provider serta BilMan.
-- Jika kredensial bocor, cabut/ganti key dari dashboard provider lalu perbarui BilMan.
+- Setelah berpindah ke mode Production (transaksi nyata), lakukan satu transaksi uji yang terkontrol dan cocokkan status pada penyedia serta BilMan.
+- Jika kunci akses tersebar, cabut atau ganti melalui panel penyedia lalu perbarui pengaturan BilMan.
 
 ## Transaksi tertunda atau status tidak cocok
 
-Jangan langsung mengulang checkout atau menandai lunas manual.
+Jangan langsung membuat pembayaran baru atau menandai tagihan lunas secara manual.
 
-1. Cari invoice dengan nomor transaksi BilMan.
-2. Periksa percobaan pembayaran terbaru, provider, jumlah, channel, URL pembayaran, dan masa berlaku.
-3. Periksa dashboard provider untuk status final transaksi dan reference ID.
-4. Jika provider masih pending, tunggu status final atau expiry percobaan sebelum mencoba lagi.
-5. Jika provider sudah sukses, periksa callback dan log BilMan. Cocokkan reference dan jumlah secara tepat.
-6. Bila callback belum diterima, lakukan rekonsiliasi melalui cara yang didukung provider dan prosedur tenant. Jangan mengubah database langsung.
+1. Cari tagihan menggunakan nomor transaksi BilMan.
+2. Periksa percobaan pembayaran terbaru, nama penyedia, nominal, metode, tautan pembayaran, dan masa berlakunya.
+3. Periksa panel penyedia pembayaran untuk status akhir transaksi dan nomor rujukannya.
+4. Jika penyedia masih menunjukkan **Menunggu**, tunggu status akhir atau masa berlaku transaksi berakhir sebelum mencoba lagi.
+5. Jika penyedia sudah menyatakan berhasil, periksa pemberitahuan pembayaran dan catatan aktivitas BilMan. Cocokkan nomor rujukan dan nominal.
+6. Bila pemberitahuan belum diterima, cocokkan transaksi menggunakan cara yang disediakan penyedia dan prosedur tenant. Jangan mengubah database secara langsung.
 7. Setelah status BilMan menjadi lunas, periksa status layanan dan pembukuan.
 
-Percobaan pembayaran yang aktif dapat dipakai kembali pada saat pelanggan membuka link yang sama. BilMan membatasi jumlah percobaan per tagihan; batas bawaan adalah tiga percobaan dan dapat bergantung pada konfigurasi aplikasi. Jangan membuat invoice baru untuk mengakali percobaan yang masih berlangsung.
+Transaksi pembayaran yang masih aktif dapat dipakai kembali saat pelanggan membuka tautan yang sama. BilMan membatasi jumlah percobaan per tagihan; batas bawaan tiga kali dan dapat berbeda menurut pengaturan aplikasi. Jangan membuat tagihan baru untuk menghindari batas saat transaksi lama masih berlangsung.
 
 ## Uji dan checklist sebelum Production
 
-- [ ] Provider dan mode yang dipilih sesuai tujuan (uji atau Production).
+- [ ] Penyedia dan mode yang dipilih sesuai tujuan (uji atau Production).
 - [ ] Kredensial cocok dan tersimpan tanpa menampilkan nilainya ke publik.
-- [ ] Callback URL pada provider sama dengan yang disediakan BilMan.
-- [ ] Transaksi uji mengarah ke invoice dan jumlah yang benar.
-- [ ] Callback berstatus terverifikasi, tagihan berubah satu kali menjadi lunas, dan pembukuan sesuai.
+- [ ] Jika penyedia meminta Callback URL, nilai pada panel penyedia sama dengan nilai yang ditampilkan pada pengaturan tenant.
+- [ ] Transaksi uji mengarah ke tagihan dan nominal yang benar.
+- [ ] Pemberitahuan pembayaran terverifikasi, tagihan berubah satu kali menjadi lunas, dan pembukuan sesuai.
 - [ ] Pengguna tenant tahu cara memeriksa transaksi tertunda tanpa mengulang pembayaran.
 

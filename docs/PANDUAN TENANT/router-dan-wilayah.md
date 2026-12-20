@@ -13,16 +13,16 @@ metadata:
     - pelanggan
 ---
 
-Menu **Router** menyimpan koneksi perangkat jaringan tenant. Menu **Wilayah** mengelompokkan pelanggan untuk pencarian dan operasional. Aksi dapat dibatasi oleh izin role.
+Menu **Router** menyimpan koneksi perangkat jaringan tenant. Menu **Wilayah** mengelompokkan pelanggan untuk pencarian dan operasional. Tindakan yang dapat dilakukan pengguna mengikuti izin perannya.
 
 ## Menambah atau mengubah router
 
 1. Buka **Router** dan pilih tambah atau edit.
-2. Isi nama router, host/IP, port, username, dan password khusus.
+2. Isi nama router, alamat IP atau nama host, port, nama pengguna, dan kata sandi khusus.
 3. Simpan lalu jalankan **Sync/Test Koneksi** yang tersedia.
 4. Pastikan status koneksi dan waktu sinkronisasi sudah sesuai sebelum menjalankan perubahan layanan.
 
-Jangan mengubah host/port tanpa memastikan rute jaringan dan firewall. Untuk petunjuk jaringan, lihat [panduan koneksi router](/docs/hubungkan-billing-dengan-router).
+Jangan mengubah alamat atau port sebelum memastikan jalur jaringan dan firewall sudah disesuaikan. Untuk petunjuk koneksi, lihat [panduan koneksi router](/docs/hubungkan-billing-dengan-router).
 
 ## Membuat wilayah
 

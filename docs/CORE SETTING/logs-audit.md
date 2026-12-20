@@ -14,21 +14,21 @@ metadata:
     - keamanan akun
 ---
 
-Menu **Logs** membantu administrator menelusuri login dan aktivitas bisnis. Entri dapat memuat waktu, aktivitas, akun/target, alamat IP, user-agent/perangkat, serta aktor yang menjalankan tindakan.
+Menu **Logs** membantu administrator menelusuri login dan aktivitas bisnis. Entri dapat memuat waktu, aktivitas, akun atau sasaran, alamat IP, informasi browser/perangkat, serta nama pengguna yang menjalankan tindakan. Informasi browser/perangkat (user-agent) membantu mengenali jenis aplikasi yang dipakai, tetapi bukan bukti pasti identitas seseorang.
 
 ## Mencari aktivitas
 
 1. Pilih rentang **Dari Tanggal** dan **Sampai Tanggal** jika periode audit diketahui.
-2. Pilih **Layanan/Kategori** untuk mempersempit jenis aktivitas jika filter tersedia pada role Anda.
+2. Pilih **Layanan/Kategori** untuk mempersempit jenis aktivitas jika filter tersedia bagi peran akun Anda.
 3. Isi **Cari Logs** dengan nama/username/email akun, nama aktor, kata aktivitas, IP, atau informasi perangkat.
 4. Cocokkan tanggal, aktor, target, ringkasan, alamat IP, dan perangkat.
 5. Reset filter bila hasil yang diharapkan tidak ditemukan.
 
-Pencarian teks mencakup informasi aktivitas dan identitas akun/aktor. Hasil memakai pagination; pastikan nomor halaman dan rentang tanggal tidak menutupi aktivitas yang dicari.
+Pencarian teks mencakup informasi aktivitas dan identitas akun/pelaku. Hasil dibagi ke beberapa halaman. Periksa nomor halaman dan rentang tanggal agar aktivitas yang dicari tidak terlewat.
 
 ## Tingkat akses
 
-Role yang memiliki `logs.view` dapat membuka log yang tersedia bagi pengguna tersebut. Permission `logs.full` memberi akses ke log penuh. Akun tanpa akses penuh dibatasi ke aktivitas login miliknya; pengaturan role tenant menentukan permission yang diperoleh setiap pengguna.
+Pengguna dengan izin `logs.view` dapat membuka log yang tersedia untuk akunnya. Izin `logs.full` memberi akses ke seluruh log. Akun tanpa izin penuh hanya dapat melihat aktivitas login miliknya. Administrator tenant mengatur izin melalui peran pengguna.
 
 Batasi `logs.full` kepada personel yang melakukan audit. Log dapat menampilkan alamat IP, informasi perangkat, serta metadata tindakan.
 
@@ -38,8 +38,8 @@ Batasi `logs.full` kepada personel yang melakukan audit. Log dapat menampilkan a
 - **Aktivitas** menjelaskan tipe tindakan dan biasanya memuat ringkasan atau target.
 - **Akun** adalah pengguna yang terkait dengan aktivitas; **Aktor** menunjukkan pengguna yang menjalankan tindakan jika berbeda.
 - **IP publik** dan **Perangkat** memberi konteks, bukan bukti tunggal identitas.
-- Perubahan pembayaran, role, akun, gateway, router, atau sesi perlu dicocokkan dengan status aktual pada modul terkait.
+- Perubahan pembayaran, peran, akun, penyedia pembayaran, router, atau sesi perlu dicocokkan dengan status terbaru pada halaman terkait.
 
-Jika ada aktivitas yang tidak dikenal, cabut sesi yang tidak dikenal, ganti password, periksa role/permission, dan tinjau rentang waktu yang lebih luas. Simpan ID transaksi atau target yang relevan, tetapi jangan menyalin token, password, secret, atau QR login ke laporan.
+Jika ada aktivitas yang tidak dikenal, cabut sesi yang tidak dikenal, ganti kata sandi, periksa peran dan izinnya, lalu tinjau rentang waktu yang lebih luas. Simpan ID transaksi atau sasaran yang relevan, tetapi jangan menyalin token, kata sandi, kunci rahasia, atau QR login ke laporan.
 
-Data log dibersihkan otomatis setelah **2 bulan** secara default. Rentang retensi dapat berbeda jika konfigurasi tenant diubah. Ekspor/catat hasil audit yang diperlukan sebelum melewati masa simpan, dengan tetap melindungi data pribadi.
+Secara bawaan, data log dibersihkan otomatis setelah **2 bulan**. Masa penyimpanan dapat berbeda jika pengaturan tenant diubah. Unduh atau catat hasil pemeriksaan yang diperlukan sebelum data dibersihkan, dan tetap lindungi data pribadi.

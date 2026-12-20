@@ -17,24 +17,24 @@ Gunakan panduan ini jika tenant memilih Wablas. Kredensial harus diambil dari ak
 
 ## Langkah koneksi
 
-1. Siapkan Base URL/server Wablas sesuai akun tenant, Secret Key, dan Token.
+1. Siapkan alamat server Wablas yang diberikan untuk akun tenant, Secret Key, dan Token. Alamat ini berasal dari penyedia Wablas, bukan alamat website tenant.
 2. Di BilMan, buka **Pengaturan → WhatsApp Gateway** dan pilih **Wablas**.
-3. Masukkan Base URL, Secret Key, dan Token pada field masing-masing. Gunakan URL HTTPS resmi yang diberikan provider.
+3. Masukkan Base URL, Secret Key, dan Token pada kolom masing-masing. Gunakan alamat HTTPS resmi dari Wablas. Jangan menyalin alamat server Wablas milik akun lain.
 4. Simpan lalu gunakan aksi uji koneksi/pesan jika tersedia.
-5. Uji ke nomor internal tenant. Pastikan perangkat/provider terhubung dan log BilMan menunjukkan hasil yang sesuai.
+5. Uji ke nomor internal tenant. Pastikan perangkat Wablas terhubung dan catatan pengiriman BilMan menunjukkan hasil yang sesuai.
 
 ```mermaid
 flowchart LR
-  A[Siapkan akun dan device Wablas] --> B[Salin URL server dan kredensial]
+  A[Siapkan akun dan perangkat Wablas] --> B[Catat alamat server dan kunci akses]
   B --> C[Pilih Wablas di BilMan]
   C --> D[Isi Base URL, Secret Key, Token]
   D --> E[Simpan dan uji pesan]
   E --> F{Terkirim?}
   F -->|Ya| G[Atur template dan penerima]
-  F -->|Tidak| H[Periksa log provider dan BilMan]
+  F -->|Tidak| H[Periksa catatan Wablas dan BilMan]
 ```
 
 ## Keamanan dan kendala
 
-Jangan gunakan URL atau kredensial tenant lain. Hindari menaruh Secret Key/Token pada screenshot. Jika kredensial terekspos, rotasi dari dashboard Wablas dan perbarui BilMan. Jika pesan tidak terkirim, periksa URL server, koneksi perangkat, format nomor, kuota, dan log provider.
+Jangan gunakan alamat server atau kunci akses milik tenant lain. Hindari menaruh Secret Key/Token pada screenshot. Jika kunci akses tersebar, buat kunci baru dari panel Wablas lalu perbarui pengaturan BilMan. Jika pesan tidak terkirim, periksa alamat server Wablas, koneksi perangkat, format nomor, kuota, dan catatan pengiriman dari penyedia.
 

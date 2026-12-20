@@ -5,7 +5,7 @@ hidden: false
 icon: fad fa-shield-halved
 metadata:
   title: Masuk dan Keamanan Akun BilMan
-  description: Cara masuk, memulihkan password, dan menggunakan login QR BilMan.
+  description: Cara masuk, memulihkan kata sandi, dan menggunakan login QR BilMan.
   keywords:
     - login BilMan
     - lupa password
@@ -13,17 +13,17 @@ metadata:
     - sesi perangkat
 ---
 
-## Masuk dengan password
+## Masuk dengan kata sandi
 
-Masukkan username atau email dan password akun tenant. Jika login ditolak, periksa ejaan, status akun, dan role yang diberikan administrator tenant. Jangan mengirim password atau kode verifikasi kepada orang lain.
+Masukkan username atau email dan kata sandi akun tenant. Jika tidak bisa masuk, periksa ejaan, status akun, dan peran yang diberikan administrator tenant. Jangan mengirim kata sandi atau kode verifikasi kepada orang lain.
 
-## Lupa password
+## Lupa kata sandi
 
-Gunakan tautan pemulihan password pada halaman masuk jika tersedia. Ikuti instruksi yang dikirim ke email terdaftar. Jika email tidak diterima, periksa folder spam dan pastikan email akun masih dapat diakses. Hubungi administrator tenant untuk bantuan akun; jangan meminta atau membagikan password lama.
+Gunakan tautan pemulihan kata sandi pada halaman masuk jika tersedia. Ikuti petunjuk yang dikirim ke email terdaftar. Jika email tidak diterima, periksa folder spam dan pastikan email akun masih dapat dibuka. Hubungi administrator tenant untuk bantuan; jangan meminta atau membagikan kata sandi lama.
 
 ## Login QR melalui aplikasi
 
-Login QR hanya muncul jika fitur diaktifkan pada pengaturan sistem tenant, izin akun mengizinkannya, dan pengaturan pengguna tidak menonaktifkan fitur tersebut. Administrator dapat mengatur pilihan per pengguna. Pengguna memulai persetujuan dari menu Profil aplikasi BilMan yang sudah login, lalu memindai QR yang tampil di halaman website.
+Login QR hanya muncul jika fitur diaktifkan pada pengaturan sistem tenant, akun memiliki izin untuk memakainya, dan pengaturan pengguna tidak menonaktifkannya. Administrator dapat mengatur pilihan untuk setiap pengguna. Untuk masuk, buka menu Profil pada aplikasi BilMan yang sudah login, pilih **Scan Login QR Website**, lalu pindai QR yang tampil di halaman website.
 
 ```mermaid
 sequenceDiagram
@@ -36,10 +36,10 @@ sequenceDiagram
   A->>U: Tampilkan konfirmasi akun dan tujuan login
   U->>A: Setujui permintaan
   A->>W: Kirim persetujuan terverifikasi
-  W->>U: Selesaikan login atau minta 2FA jika diwajibkan
+  W->>U: Selesaikan login atau minta kode verifikasi dua langkah jika diwajibkan
 ```
 
-QR bersifat sementara dan hanya dapat dipakai sekali. Jika kedaluwarsa, website dapat membuat QR baru; tunggu QR baru tampil, lalu pindai ulang. Pastikan nama domain pada layar website benar dan jangan menyetujui QR yang tidak Anda minta. Login QR tidak menggantikan 2FA bila verifikasi dua langkah diwajibkan oleh akun.
+QR hanya berlaku sebentar dan hanya dapat dipakai satu kali. Jika QR kedaluwarsa, tunggu sampai website menampilkan QR baru lalu pindai kembali. Pastikan alamat website tenant yang tampil di browser benar dan jangan menyetujui permintaan masuk yang tidak Anda mulai. Login QR tetap meminta kode verifikasi dua langkah (2FA) jika akun mewajibkannya.
 
 ## Sesi perangkat aplikasi
 
@@ -47,7 +47,7 @@ Jika izin akun tersedia, halaman pengguna dapat menampilkan sesi aplikasi yang m
 
 ### Tips keamanan
 
-- Gunakan password unik dan aktifkan 2FA jika tersedia.
+- Gunakan kata sandi unik dan aktifkan verifikasi dua langkah (2FA) jika tersedia.
 - Keluar dari akun pada perangkat bersama.
 - Jangan menyetujui permintaan QR jika Anda tidak sedang login ke website.
 - Jika perangkat hilang, minta administrator tenant mencabut sesinya dan meninjau akses pengguna.

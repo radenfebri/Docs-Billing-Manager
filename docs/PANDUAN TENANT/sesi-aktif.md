@@ -5,7 +5,7 @@ hidden: false
 icon: fad fa-users-viewfinder
 metadata:
   title: Sesi PPPoE dan Hotspot Aktif BilMan
-  description: Melihat sesi aktif pada router dan memahami aksi restart atau putus sesi.
+  description: Melihat koneksi aktif pada router dan memahami tindakan memulai ulang atau memutus sesi.
   keywords:
     - sesi aktif
     - PPPoE aktif
@@ -17,17 +17,17 @@ Menu **Active** menampilkan sesi PPPoE dan Hotspot yang diketahui dari router. J
 
 ## Memeriksa sesi
 
-1. Buka **Active → PPPoE** atau **Active → Hotspot**.
+1. Buka **Active → PPPoE** atau **Active → Hotspot** untuk melihat koneksi yang sedang aktif.
 2. Pilih router bila tenant memiliki beberapa router.
 3. Cari username pelanggan dan periksa waktu/kondisi sesi.
 4. Bandingkan dengan status layanan di halaman PPPoE atau voucher sebelum melakukan aksi.
 
 ## Aksi sesi
 
-- **Restart PPPoE** meminta router memulai ulang sesi akun yang dipilih; pelanggan dapat mengalami koneksi ulang sesaat.
-- **Disconnect Hotspot** memutus sesi Hotspot yang dipilih; pengguna dapat login kembali sesuai profil dan voucher.
+- **Restart PPPoE** meminta router memulai ulang koneksi akun yang dipilih. Pelanggan mungkin terputus sebentar sebelum tersambung kembali.
+- **Disconnect Hotspot** memutus koneksi Hotspot yang dipilih. Pengguna dapat masuk kembali sesuai profil dan voucher.
 
-Gunakan aksi ini hanya untuk sesi yang benar. Perintah dikirim ke router; periksa status setelah proses selesai dan jangan menekan berulang bila hasil belum kembali.
+Gunakan tindakan ini hanya untuk koneksi yang benar. Perintah dikirim ke router; periksa status setelah proses selesai dan jangan menekan tombol berulang kali sebelum hasilnya tampil.
 
 ```mermaid
 flowchart LR

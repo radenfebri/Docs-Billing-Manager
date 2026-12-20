@@ -18,11 +18,11 @@ Halaman **Tagihan** menampilkan transaksi layanan PPPoE berdasarkan periode dan 
 
 ## Memahami periode dan jatuh tempo
 
-BilMan menyimpan periode layanan dan tanggal jatuh tempo sebagai informasi yang berbeda. Filter bulan bisa menampilkan tagihan sesuai tipe billing pelanggan:
+BilMan menyimpan periode layanan dan tanggal jatuh tempo sebagai informasi yang berbeda. Filter bulan menampilkan tagihan sesuai jenis tagihan pelanggan:
 
-| Tipe billing | Periode yang ditagih | Jatuh tempo |
+| Jenis tagihan | Periode yang ditagih | Jatuh tempo |
 | --- | --- | --- |
-| Prabayar | `period_key` untuk bulan yang dipilih. Rentang layanan dimulai pada tanggal jatuh tempo dan berakhir pada siklus berikutnya. | Tanggal jatuh tempo pada bulan periode yang dipilih. |
+| Prabayar | Bulan yang dipilih. Rentang layanan dimulai pada tanggal jatuh tempo dan berakhir pada siklus berikutnya. | Tanggal jatuh tempo pada bulan periode yang dipilih. |
 | Pascabayar | Pemakaian dari awal sampai akhir bulan periode yang dipilih. | Tanggal yang sama pada bulan berikutnya, mengikuti tanggal layanan. |
 
 Karena aturan itu, tagihan berlabel **Periode November** dapat memiliki jatuh tempo pada Desember. Saat mencari tagihan lama, cocokkan periode layanan dan jatuh tempo, bukan hanya bulan yang terlihat pada tanggal pembayaran.
@@ -31,25 +31,25 @@ Karena aturan itu, tagihan berlabel **Periode November** dapat memiliki jatuh te
 
 1. Pilih **Periode** yang ingin ditinjau. Jika periode tidak dipilih, daftar biasanya menggunakan bulan berjalan.
 2. Gunakan pencarian untuk nama pelanggan, kode billing, atau ID transaksi.
-3. Sempitkan hasil dengan tipe billing, status, kondisi jatuh tempo, wilayah, atau penerima pembayaran.
+3. Sempitkan hasil dengan jenis tagihan, status, kondisi jatuh tempo, wilayah, atau penerima pembayaran.
 4. Buka detail tagihan dan cocokkan pelanggan, username, kode billing, periode, paket, nominal, jatuh tempo, dan status.
 5. Periksa riwayat pembayaran sebelum mengirim pengingat, menghapus data, atau menjalankan pembayaran massal.
 
 Status **Belum Bayar** menunjukkan tagihan yang masih menunggu pembayaran. **Lunas** menunjukkan pembayaran tercatat. **Diabaikan** adalah status khusus untuk tunggakan yang ditutup melalui pilihan abaikan; status ini tidak berarti uang sudah diterima.
 
-## Generate tagihan
+## Membuat tagihan
 
 Pengguna dengan izin `billing.create` dapat membuat tagihan untuk satu layanan atau secara massal. Periode yang dipilih dibatasi BilMan hingga 12 bulan ke belakang atau 12 bulan ke depan dari bulan berjalan.
 
-Sebelum generate, pastikan:
+Sebelum membuat tagihan, pastikan:
 
 - layanan yang dimaksud benar dan terdaftar pada router;
-- tanggal jatuh tempo dan tipe billing layanan sudah benar;
+- tanggal jatuh tempo dan jenis tagihan layanan sudah benar;
 - profil/harga serta diskon sudah ditinjau;
 - periode yang akan dibuat memang belum memiliki tagihan;
-- jika ada tagihan lama yang menunggak, keputusan isolir saat generate sudah dipahami.
+- jika ada tagihan lama yang menunggak, pahami apakah tagihan baru akan memengaruhi isolir layanan.
 
-BilMan melewati layanan tanpa tanggal jatuh tempo, layanan berstatus gratis, serta kombinasi layanan dan periode yang sudah memiliki tagihan. Jika hasil menyebut tagihan sudah ada, buka daftar periode tersebut dan periksa status tagihannya. Generate ulang bukan cara untuk memperbaiki nominal tagihan yang sudah tersimpan.
+BilMan melewati layanan tanpa tanggal jatuh tempo, layanan berstatus gratis, serta kombinasi layanan dan periode yang sudah memiliki tagihan. Jika hasil menyebut tagihan sudah ada, buka daftar periode itu dan periksa status tagihannya. Membuat tagihan ulang tidak memperbaiki nominal tagihan yang sudah tersimpan.
 
 Untuk layanan pascabayar, bulan periode pemakaian dan bulan jatuh tempo dapat berbeda. Pastikan nilai pada pilihan periode sesuai dengan periode konsumsi yang ingin dibuat.
 
@@ -71,7 +71,7 @@ Tagihan periode sebelumnya yang masih **Belum Bayar** dapat dilunaskan. Ketika t
 | **Lunaskan Tagihan Ini Saja** | Melunaskan transaksi yang dipilih. Tunggakan lama tetap belum lunas dan dapat tetap membuat layanan berstatus isolir. |
 | **Abaikan Tunggakan Lama & Lunaskan Ini** | Mengubah tunggakan yang lebih lama menjadi **Diabaikan**, menambahkan catatan alasan dan penerima, lalu melunaskan transaksi yang dipilih. Tagihan lama tidak dicatat sebagai pemasukan. |
 
-Pilih **Abaikan** hanya jika tenant memang menyetujui penghapusan kewajiban tagihan lama dari tunggakan aktif. Isi alasan yang dapat diaudit. Untuk pembayaran yang mencakup beberapa bulan, gunakan **Lunaskan Semua** agar setiap periode tercatat sebagai transaksi lunas.
+Pilih **Abaikan** hanya jika tenant menyetujui agar tagihan lama tidak lagi dihitung sebagai tunggakan aktif. Tagihan tetap tersimpan dengan status **Diabaikan**, bukan **Lunas**, dan tidak dicatat sebagai uang masuk. Isi alasan yang dapat diperiksa kembali. Untuk pembayaran beberapa bulan, gunakan **Lunaskan Semua** agar setiap periode tercatat sebagai pembayaran lunas.
 
 ```mermaid
 flowchart TD
@@ -94,5 +94,5 @@ Gunakan tombol cetak/unduh pada detail transaksi jika tersedia. Sebelum membagik
 
 ## Bila muncul tagihan ganda atau hasil tidak sesuai
 
-Jangan langsung menghapus salah satu transaksi. Bandingkan **kode billing**, `period_key`, tipe billing, rentang layanan, jatuh tempo, ID transaksi, dan status pembayaran. Untuk langkah diagnosis terperinci, lihat [Skenario Tagihan dan Pembayaran](/docs/skenario-tagihan-dan-pembayaran).
+Jangan langsung menghapus salah satu transaksi. Bandingkan **kode billing**, bulan/periode, jenis tagihan, rentang layanan, jatuh tempo, ID transaksi, dan status pembayaran. Untuk langkah pemeriksaan terperinci, lihat [Skenario Tagihan dan Pembayaran](/docs/skenario-tagihan-dan-pembayaran).
 

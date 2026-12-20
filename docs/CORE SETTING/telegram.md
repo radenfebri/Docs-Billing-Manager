@@ -5,7 +5,7 @@ hidden: false
 icon: fab fa-telegram
 metadata:
   title: Integrasi Telegram BilMan
-  description: Menyiapkan bot group, bot notifikasi pelanggan, webhook, dan backup Telegram.
+  description: Menyiapkan bot group, bot pemberitahuan pelanggan, alamat webhook, dan backup Telegram.
   keywords:
     - Telegram Bot
     - webhook Telegram
@@ -18,20 +18,20 @@ BilMan menyediakan dua kegunaan bot Telegram yang dikonfigurasi pada **Pengatura
 
 | Bot | Tujuan | Pengaturan utama |
 | --- | --- | --- |
-| **Group Bot** | Menerima command operasional dalam satu group yang diizinkan. Digunakan juga untuk pengiriman backup database jika fitur backup Telegram diaktifkan. | Bot Token (Group), ID Group. |
+| **Group Bot** | Menerima perintah operasional dalam satu group yang diizinkan. Digunakan juga untuk mengirim cadangan database jika fitur Telegram diaktifkan. | Bot Token (Group), ID Group. |
 | **Sender Bot** | Menghubungkan chat Telegram pribadi pelanggan ke layanan agar BilMan dapat mengirim notifikasi langsung. | Aktifkan Sender Bot dan isi token bot sender. |
 
-Gunakan token berbeda untuk Group Bot dan Sender Bot. Endpoint webhook-nya memakai alamat BilMan yang sama, tetapi tiap token harus didaftarkan masing-masing dari halaman Telegram.
+Gunakan token berbeda untuk Group Bot dan Sender Bot. Keduanya memakai alamat website tenant yang sama, tetapi alamat webhook masing-masing bot harus didaftarkan secara terpisah dari halaman Telegram.
 
 ## Sebelum mulai
 
 1. Buat bot melalui akun Telegram resmi **BotFather**.
-2. Salin token bot yang benar dan simpan di password manager tenant.
+2. Salin token bot yang benar dan simpan di pengelola kata sandi tenant.
 3. Untuk Group Bot, buat group operasional privat. Masukkan hanya admin yang memang berwenang menjalankan command BilMan.
-4. Pastikan domain tenant dapat diakses melalui HTTPS dari server Telegram.
-5. Minta role memiliki `settings_telegram.view` untuk melihat dan `settings_telegram.update` untuk mengubah pengaturan.
+4. Pastikan website tenant dapat diakses melalui HTTPS dari server Telegram.
+5. Pastikan peran Anda memiliki izin `settings_telegram.view` untuk melihat dan `settings_telegram.update` untuk mengubah pengaturan Telegram.
 
-Jangan menaruh bot token di chat group atau membagikan URL webhook hasil generate. URL tersebut dapat memuat token bot serta secret endpoint.
+Jangan menaruh token bot di chat group atau membagikan alamat webhook yang dibuat BilMan. Alamat tersebut dapat memuat token bot atau kunci rahasia.
 
 ## Mengatur Group Bot
 
@@ -39,16 +39,16 @@ Jangan menaruh bot token di chat group atau membagikan URL webhook hasil generat
 2. Isi **Bot Token (Group)** dan **ID Group**. Untuk group/supergroup, ID sering berupa angka negatif; gunakan ID yang tepat, bukan username group.
 3. Simpan.
 4. Gunakan URL **Webhook Group** yang ditampilkan BilMan untuk mendaftarkan webhook ke Telegram. Gunakan alamat itu apa adanya dan rahasiakan.
-5. Buka URL **Command** dari halaman yang sama untuk memasang daftar command pada BotFather melalui API Telegram.
+5. Buka tautan **Command** dari halaman yang sama untuk memasang daftar perintah pada BotFather.
 6. Kirim `/help` dari group yang diizinkan dan pastikan bot membalas.
 
-BilMan hanya memproses command group dari tipe group/supergroup dengan ID yang sama persis dengan **ID Group** yang disimpan. Pesan dari group lain diabaikan. Daftar command yang tersedia dapat meliputi pemeriksaan PPPoE/perangkat/voucher, pembayaran, generate tagihan, isolir manual, restart, dan laporan status. Command yang mengubah layanan atau pembayaran harus dipakai hanya oleh anggota group yang berwenang.
+BilMan hanya menerima perintah dari group/supergroup yang ID-nya sama persis dengan **ID Group** yang disimpan. Pesan dari group lain diabaikan. Daftar perintah dapat meliputi pemeriksaan PPPoE/perangkat/voucher, pembayaran, pembuatan tagihan, isolir manual, memulai ulang sesi, dan laporan status. Perintah yang mengubah layanan atau pembayaran hanya boleh digunakan oleh anggota group yang berwenang.
 
 Notifikasi sesi PPPoE up/down dan Hotspot login/logout berasal dari script RouterOS, bukan dari Sender Bot pelanggan. Cara memasang event script dan memeriksanya dijelaskan pada [Script Event PPPoE, Hotspot, dan Telegram](/docs/script-event-pppoe-hotspot).
 
 ## Mengatur Sender Bot untuk pelanggan
 
-1. Buat bot kedua melalui BotFather agar token dan akses notifikasi pelanggan terpisah dari Group Bot.
+1. Buat bot kedua melalui BotFather agar token dan pemberitahuan pelanggan terpisah dari Group Bot.
 2. Aktifkan **Sender Bot** dan isi tokennya di halaman Telegram BilMan.
 3. Simpan, lalu daftarkan **Webhook Sender** yang ditampilkan BilMan.
 4. Pelanggan membuka chat pribadi dengan bot sender dan mengirim `/start KODE_BILLING` atau `/link KODE_BILLING`. Username PPPoE dapat digunakan jika kode billing tidak ada.
@@ -61,9 +61,9 @@ Berikan kode billing hanya kepada pelanggan yang tepat. Bila pelanggan mengirim 
 flowchart TD
   A[Isi token bot di BilMan] --> B{Jenis bot}
   B -->|Group| C[Isi ID group privat]
-  C --> D[Daftarkan Webhook Group dan command]
+  C --> D[Daftarkan alamat Webhook Group dan perintah bot]
   D --> E[Uji /help dari group yang diizinkan]
-  B -->|Sender| F[Aktifkan sender dan daftarkan Webhook Sender]
+  B -->|Sender| F[Aktifkan Sender Bot dan daftarkan alamat webhook]
   F --> G[Pelanggan kirim /start kode_billing ke chat pribadi]
   G --> H[Verifikasi identitas layanan]
   H --> I[Gunakan chat untuk notifikasi pelanggan]
@@ -71,7 +71,7 @@ flowchart TD
 
 ## Backup database ke Telegram
 
-Backup database memakai **Group Bot Token** dan **ID Group** dari pengaturan Telegram. Pengaktifan jadwal dan pengiriman uji diatur dari menu **Backup Database**, dengan permission `settings_database_backup.auto` dan `settings_database_backup.test`.
+Cadangan database dikirim menggunakan **Group Bot Token** dan **ID Group** dari pengaturan Telegram. Pengaturan jadwal memerlukan izin `settings_database_backup.auto`, sedangkan pengiriman uji memerlukan `settings_database_backup.test`. Kode izin ini hanya dapat diberikan oleh administrator melalui pengaturan peran.
 
 1. Pastikan Group Bot dan ID Group sudah diuji.
 2. Buka **Backup Database** dan atur backup otomatis sesuai jadwal tenant.
@@ -83,18 +83,18 @@ Jangan pernah mengimpor backup produksi sebelum memastikan database tujuan, tang
 
 ## Keamanan bot
 
-- Gunakan group privat dengan anggota terbatas. Group Bot dapat menjalankan command operasional pada data tenant.
-- Jangan berikan token bot kepada seluruh operator. Batasi perubahan ke permission Telegram yang sesuai.
-- Secret endpoint berasal dari **Pengaturan Sistem** BilMan. Jaga secret tersebut dan URL webhook tetap privat.
-- Saat token bocor, cabut/ganti token melalui BotFather, perbarui di BilMan, lalu daftarkan ulang webhook.
+- Gunakan group privat dengan anggota terbatas. Group Bot dapat menjalankan perintah untuk mengubah data tenant.
+- Jangan berikan token bot kepada semua operator. Batasi perubahan Telegram kepada pengguna yang memang bertugas mengelolanya.
+- Kunci rahasia untuk menerima pemberitahuan dikelola melalui **Pengaturan Sistem** BilMan. Jaga kunci dan alamat webhook tetap privat.
+- Jika token tersebar, cabut atau ganti melalui BotFather, perbarui di BilMan, lalu daftarkan ulang alamat webhook.
 - Jika group berubah, perbarui ID Group dan uji bahwa group lama tidak lagi dapat menjalankan command.
 - Tinjau log BilMan setelah tindakan pembayaran, isolir, restart, atau perubahan konfigurasi.
 
 ## Jika bot tidak membalas
 
-1. Pastikan token yang tersimpan benar. Jika token lama sudah tersimpan, field token kosong pada form berarti mempertahankan token; isi hanya ketika ingin mengganti.
-2. Pastikan HTTPS domain, webhook Group/Sender, dan secret endpoint cocok.
-3. Untuk command group, cocokkan tipe chat dan ID Group persis.
+1. Pastikan token yang tersimpan benar. Jika token lama sudah tersimpan, membiarkan kolom token kosong berarti tetap memakai token tersebut. Isi kolom hanya jika ingin menggantinya.
+2. Pastikan website tenant memakai HTTPS dan alamat webhook serta kunci rahasia yang ditampilkan di pengaturannya sudah benar.
+3. Untuk perintah group, cocokkan jenis chat dan ID Group dengan tepat.
 4. Untuk notifikasi pelanggan, pastikan Sender Bot aktif, chat pribadi sudah dihubungkan dengan kode billing/username yang benar, dan layanan memiliki chat ID.
 5. Untuk backup, periksa bahwa Group Bot Token dan ID Group terisi serta fitur auto backup diaktifkan.
 6. Periksa log aplikasi dan respons Telegram sebelum mendaftarkan ulang webhook. Jangan menekan konfigurasi berulang tanpa perubahan.

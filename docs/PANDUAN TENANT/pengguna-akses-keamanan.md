@@ -15,7 +15,7 @@ metadata:
     - keamanan akun
 ---
 
-BilMan membedakan **pengguna**, **role**, dan **permission**. Pengguna adalah akun yang masuk. Role mengelompokkan hak akses. Permission menentukan tindakan tertentu, seperti membuka menu, mengubah konfigurasi, atau mencabut sesi.
+BilMan membedakan **pengguna**, **role/peran**, dan **permission/izin**. Pengguna adalah akun yang masuk ke BilMan. Peran mengelompokkan tugas dan akses pengguna, sedangkan izin menentukan tindakan yang boleh dilakukan, seperti membuka menu, mengubah pengaturan, atau mencabut sesi.
 
 ```mermaid
 flowchart LR
@@ -25,40 +25,40 @@ flowchart LR
   D --> E[Batas router pengguna tetap berlaku]
 ```
 
-## Merancang role dan permission
+## Mengatur peran dan izin
 
-Mulai dengan role sesuai tanggung jawab nyata. Berikan akses minimum yang cukup untuk pekerjaan, lalu uji dengan akun role tersebut. Izin seperti **View**, **Create**, **Update**, **Delete**, **Manage**, dan **Use** dapat mengontrol tindakan yang berbeda.
+Mulai dengan peran sesuai tanggung jawab pengguna. Berikan izin minimum yang dibutuhkan untuk pekerjaannya, lalu uji dengan akun yang memakai peran tersebut. Izin **View**, **Create**, **Update**, **Delete**, **Manage**, dan **Use** masing-masing mengatur tindakan yang berbeda.
 
-| Role bawaan | Makna dan kebijakan awal |
+| Peran bawaan | Makna dan pengaturan awal |
 | --- | --- |
-| Superadmin | Role sistem tertinggi; role dengan `all_permissions` dapat mengakses semua permission. Lindungi penugasannya dan batasi jumlah akun. |
-| Admin | Seeder BilMan memberi permission `auth_qr_login.use`, `auth_qr_login.manage`, `users.sessions.manage`, dan `users.mobile_login.manage`. Permission lain mengikuti konfigurasi role tenant. |
-| Operator | Seeder BilMan memberi `auth_qr_login.use` untuk menyetujui login QR jika kebijakan sistem dan akun mengizinkan. Izin pengelolaan pengguna, login mobile, atau sesi tidak ikut diberikan oleh seeder QR ini. |
-| Role khusus tenant | Dapat dibuat sesuai pekerjaan. Jangan menyalin semua permission admin tanpa peninjauan. |
+| Superadmin | Peran sistem tertinggi. Peran dengan `all_permissions` dapat memakai semua izin. Batasi jumlah akun yang memakai peran ini. |
+| Admin | Pada pengaturan awal BilMan, Admin mendapat izin `auth_qr_login.use`, `auth_qr_login.manage`, `users.sessions.manage`, dan `users.mobile_login.manage`. Izin lainnya mengikuti pengaturan tenant. |
+| Operator | Pada pengaturan awal BilMan, Operator mendapat izin `auth_qr_login.use` untuk menyetujui login QR jika pengaturan sistem dan akun mengizinkannya. Operator tidak otomatis mendapat izin mengelola pengguna, login aplikasi, atau sesi perangkat. |
+| Peran khusus tenant | Buat sesuai kebutuhan kerja. Tinjau setiap izin sebelum memberikannya; jangan menyalin seluruh izin Admin tanpa alasan. |
 
-Permission setiap tenant dapat berbeda setelah administrator menyesuaikan role. Tabel di atas menjelaskan default relevan, bukan jaminan bahwa seluruh instalasi memiliki konfigurasi sama. Periksa **Manajemen User → Role & Permissions** sebelum memberi akses.
+Izin pada setiap tenant dapat berbeda setelah administrator mengubah peran. Tabel di atas menjelaskan pengaturan awal yang relevan; periksa **Manajemen User → Role & Permissions** pada tenant Anda sebelum memberi akses.
 
 ### Memperbarui role dengan aman
 
 1. Catat pekerjaan yang harus dilakukan oleh role tersebut.
-2. Buka halaman **Role & Permissions** dengan akun yang berizin.
-3. Ubah deskripsi dan pilih permission yang diperlukan.
-4. Simpan, lalu masuk menggunakan akun uji yang memakai role tersebut.
+2. Buka halaman **Role & Permissions** dengan akun yang memiliki izin.
+3. Ubah nama/deskripsi peran dan pilih izin yang diperlukan.
+4. Simpan, lalu masuk menggunakan akun uji yang memakai peran tersebut.
 5. Periksa menu dan uji satu tindakan yang memang dibutuhkan.
-6. Jika menghapus role, pindahkan seluruh pengguna ke role yang tepat terlebih dahulu dan pastikan role bukan role sistem yang dilindungi.
+6. Jika menghapus peran, pindahkan semua penggunanya ke peran lain terlebih dahulu. Pastikan peran tersebut bukan peran sistem yang dilindungi.
 
-Role yang dinonaktifkan atau tidak memiliki permission yang diperlukan dapat membuat pengguna tidak dapat mengakses menu walaupun akunnya masih aktif.
+Peran yang dinonaktifkan atau tidak memiliki izin yang diperlukan dapat membuat pengguna tidak dapat membuka menu, meskipun akunnya masih aktif.
 
 ## Membuat dan mengubah pengguna
 
-Di **Manajemen User → Data Users**, admin dengan permission yang sesuai dapat menambah atau mengubah nama pengguna, nama lengkap, email, nomor WhatsApp, role, status aktif, verifikasi email, kebijakan QR, login aplikasi, dan router yang boleh diakses.
+Di **Manajemen User → Data Users**, admin dengan izin yang sesuai dapat menambah atau mengubah username, nama lengkap, email, nomor WhatsApp, peran, status akun, verifikasi email, kebijakan QR, izin login aplikasi, dan daftar router yang boleh diakses.
 
 Saat mengubah akun:
 
 - pastikan email dan username tidak dipakai akun lain;
 - nonaktifkan akun yang tidak lagi digunakan;
 - batasi daftar router untuk role operasional yang hanya menangani sebagian jaringan;
-- berikan password awal melalui kanal yang aman dan minta pengguna menggantinya;
+- berikan kata sandi awal melalui saluran yang aman dan minta pengguna menggantinya;
 - perubahan email dapat meminta verifikasi email kembali;
 - perubahan login aplikasi dapat mencabut token aplikasi yang tersimpan sehingga aplikasi perlu login ulang.
 
@@ -66,42 +66,42 @@ Jangan memakai satu akun bersama untuk beberapa petugas. Akun terpisah membuat l
 
 ## Login aplikasi mobile
 
-**Login Aplikasi Mobile** adalah izin masuk manager melalui aplikasi BilMan. Pengaturan ini terpisah dari QR login website.
+**Login Aplikasi Mobile** mengatur apakah akun dapat masuk sebagai manager melalui aplikasi BilMan. Pengaturan ini terpisah dari QR login website.
 
 | Kondisi | Hasil |
 | --- | --- |
 | Login aplikasi aktif pada akun | Pengguna dapat meminta login aplikasi jika akun aktif dan autentikasi berhasil. |
 | Login aplikasi nonaktif pada akun | Pengguna tidak dapat menggunakan login manager di aplikasi. Token aplikasi yang sudah ada dicabut ketika pengaturan berubah melalui alur BilMan. |
-| Permission `users.mobile_login.manage` tidak dimiliki pengelola | Pengelola tidak dapat mengubah sakelar login aplikasi untuk pengguna lain atau dirinya melalui profil. |
+| Pengelola tidak memiliki izin `users.mobile_login.manage` | Pengelola tidak dapat mengubah pengaturan login aplikasi untuk pengguna lain atau dirinya sendiri melalui profil. |
 
-Di profil akun, pengguna dengan permission tersebut dapat mengatur login aplikasinya sendiri. Admin dengan permission tersebut juga dapat mengubah pengaturan dari form edit pengguna. Jangan matikan akses perangkat sebelum memastikan pengguna punya cara alternatif untuk bekerja atau meminta admin mengaktifkannya kembali.
+Di profil akun, pengguna dengan izin `users.mobile_login.manage` dapat mengatur login aplikasinya sendiri. Admin dengan izin yang sama dapat mengubah pengaturan dari form edit pengguna. Sebelum menonaktifkan login aplikasi, pastikan pengguna memiliki cara lain untuk bekerja atau admin dapat mengaktifkannya kembali.
 
 ## Login QR dari aplikasi ke website
 
-QR login merupakan metode untuk menyetujui login website menggunakan aplikasi manager yang sudah masuk. Ada tiga lapis yang harus mengizinkan: **pengaturan global**, **pengaturan pengguna**, dan **permission penggunaan QR**.
+Login QR memungkinkan pengguna menyetujui login website dari aplikasi manager yang sudah masuk. Fitur ini hanya tersedia jika tiga hal mengizinkan: **pengaturan global**, **pengaturan pengguna**, dan **izin penggunaan QR**.
 
 | Pengaturan | Siapa yang dapat mengubahnya | Pengaruh |
 | --- | --- | --- |
-| QR Login global | Admin dengan `auth_qr_login.manage` | Sakelar utama untuk tenant. Jika global nonaktif, override akun tidak dapat mengaktifkan fitur. |
-| QR Login per pengguna | Admin dengan `auth_qr_login.manage`; pengguna mengatur diri sendiri jika punya permission itu | Bisa mengikuti sistem, aktif, atau nonaktif. Mode mengikuti sistem memakai nilai global. |
-| Menyetujui QR | Pengguna dengan `auth_qr_login.use` | Mengizinkan aplikasi manager menyetujui QR website. Role operator bawaan mendapat permission ini; role lain mengikuti konfigurasi permission tenant. |
+| QR Login global | Admin dengan `auth_qr_login.manage` | Sakelar utama tenant. Jika dinonaktifkan, pilihan akun tidak dapat mengaktifkan QR. |
+| QR Login per pengguna | Admin dengan `auth_qr_login.manage`; pengguna dapat mengubah pengaturannya sendiri jika memiliki izin itu | Pilih mengikuti sistem, aktif, atau nonaktif. Pilihan mengikuti sistem memakai pengaturan global tenant. |
+| Menyetujui QR | Pengguna dengan `auth_qr_login.use` | Mengizinkan aplikasi manager menyetujui login website. Pada pengaturan awal, Operator mendapat izin ini; izin role/peran lain bergantung pada pengaturan tenant. |
 
 Alur login yang aman:
 
 1. Pengguna memilih **Login QR** pada halaman login website.
 2. Website menampilkan QR sementara.
 3. Manager yang sudah login membuka **Profil → Scan Login QR Website** di aplikasi.
-4. Pastikan domain/tujuan yang ditampilkan benar dan login memang diminta oleh pengguna tersebut.
-5. Setujui hanya permintaan yang dikenal. QR yang kedaluwarsa perlu diperbarui dari halaman website.
-6. Jika akun memakai 2FA, proses tetap mengikuti aturan verifikasi 2FA yang dikonfigurasi.
+4. Pastikan alamat website dan akun tujuan yang tampil benar, serta login memang Anda minta.
+5. Setujui hanya permintaan yang dikenal. Jika QR kedaluwarsa, tunggu website membuat QR baru.
+6. Jika akun memakai 2FA (verifikasi dua langkah), masukkan kode tambahan yang diminta website.
 
 Jangan mengirim QR login ke orang lain. QR tersebut merupakan permintaan autentikasi sementara, bukan sekadar kode tautan biasa.
 
 ## Sesi perangkat dan “perangkat tepercaya”
 
-Halaman **Sesi Perangkat** menampilkan token login aplikasi yang masih tersimpan, informasi perangkat, waktu dibuat, aktivitas terakhir, dan waktu berakhir bila tersedia. Ini adalah daftar sesi aplikasi yang dapat dicabut; daftar ini bukan whitelist perangkat yang dipercaya untuk melewati password atau 2FA.
+Halaman **Sesi Perangkat** menampilkan perangkat yang masih masuk ke aplikasi, waktu login, aktivitas terakhir, dan waktu berakhir jika tersedia. Admin dapat memutus sesi dari halaman ini. Daftar tersebut bukan daftar perangkat tepercaya untuk melewati kata sandi atau 2FA.
 
-Pengelolaan memerlukan permission `users.sessions.manage`. Admin bawaan mendapat permission itu melalui seeder BilMan; Superadmin dengan seluruh permission juga dapat menggunakannya. Role lain perlu diberi permission secara sengaja.
+Pengelolaan memerlukan izin `users.sessions.manage`. Pada pengaturan awal BilMan, Admin mendapat izin ini. Superadmin dengan seluruh izin juga dapat mengelola sesi. Peran lain harus diberi izin ini secara khusus.
 
 1. Buka data pengguna lalu **Sesi Perangkat**.
 2. Cocokkan perangkat dan waktu aktivitas dengan pengguna.
@@ -116,10 +116,10 @@ Pencabutan sesi tidak menghapus akun pengguna dan tidak mengubah pembayaran atau
 Jika ada login dari perangkat yang tidak dikenal:
 
 1. Cabut sesi yang mencurigakan.
-2. Ubah password akun dan aktifkan 2FA jika tersedia.
-3. Tinjau status akun, role, permission, router yang dapat diakses, serta perubahan terbaru di **Logs**.
+2. Ubah kata sandi akun dan aktifkan 2FA jika tersedia.
+3. Tinjau status akun, peran, izin, router yang dapat diakses, serta perubahan terbaru di **Logs**.
 4. Nonaktifkan akun sementara bila kepemilikan belum dapat diverifikasi.
 5. Periksa log login dan tindakan bisnis untuk menentukan tindakan lanjutan.
 
-Jangan menempelkan password, token API, secret gateway, QR autentikasi, atau data sesi ke tiket publik atau dokumentasi.
+Jangan menempelkan kata sandi, token API, kunci rahasia gateway, QR login, atau informasi sesi ke tiket publik atau dokumentasi.
 

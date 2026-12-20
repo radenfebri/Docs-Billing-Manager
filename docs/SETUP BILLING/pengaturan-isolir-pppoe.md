@@ -5,78 +5,78 @@ hidden: false
 icon: fad fa-user-lock
 metadata:
   title: Pengaturan dan Alur Isolir PPPoE BilMan
-  description: Menyiapkan profile isolir MikroTik, mengisolir pelanggan, dan memulihkan layanan setelah pembayaran.
+  description: Menyiapkan profil isolir MikroTik, membatasi layanan pelanggan, dan memulihkannya setelah pembayaran.
   keywords:
     - isolir PPPoE
     - unisolir
-    - profile isolir MikroTik
+    - profil isolir MikroTik
     - auto isolir
     - isolir manual
 ---
 
-Isolir membatasi layanan PPPoE ketika tagihan belum dibayar. Ada dua bagian yang perlu siap: konfigurasi isolir pada router dan keputusan BilMan kapan layanan diisolir. Menyiapkan profile router tidak otomatis mengisolir semua pelanggan.
+Isolir membatasi layanan PPPoE ketika tagihan belum dibayar. Ada dua bagian yang perlu disiapkan: aturan isolir pada router dan pengaturan kapan BilMan menerapkannya. Menyiapkan profil router saja tidak otomatis mengisolir pelanggan.
 
 ```mermaid
 flowchart LR
-  A[Atur profile dan portal isolir per router] --> B[BilMan melihat status tagihan]
+  A[Atur profil dan portal isolir per router] --> B[BilMan memeriksa status tagihan]
   B --> C{Jadwal otomatis atau aksi manual?}
-  C --> D[Ubah profile PPP Secret ke profile isolir]
+  C --> D[Ubah profil akun PPP di MikroTik]
   D --> E[Pelanggan melihat portal isolir]
   E --> F[Pembayaran terkonfirmasi]
-  F --> G[Kembalikan profile normal]
+  F --> G[Kembalikan profil normal]
 ```
 
 ## Persiapan
 
-1. Tambahkan router di BilMan dan pastikan koneksi API berhasil.
-2. Pastikan router memiliki profile PPPoE normal yang dipakai layanan pelanggan.
-3. Tentukan rentang alamat untuk pelanggan terisolir yang belum dipakai jaringan lain. Periksa subnet, gateway, DHCP, dan rute supaya tidak bentrok.
-4. Pastikan URL halaman isolir tenant dapat dijangkau pelanggan melalui router.
-5. Simpan backup/export router sebelum mengubah firewall, DNS, NAT, atau proxy.
+1. Tambahkan router di BilMan dan pastikan koneksi ke router berhasil.
+2. Pastikan router memiliki profil PPPoE normal yang dipakai pelanggan.
+3. Tentukan rentang alamat IP khusus pelanggan terisolir yang belum dipakai jaringan lain. Periksa subnet, gateway, DHCP, dan jalur jaringan agar tidak bertabrakan.
+4. Pastikan halaman isolir tenant dapat dibuka oleh pelanggan melalui router.
+5. Simpan cadangan konfigurasi router sebelum mengubah firewall, DNS, NAT, atau proxy.
 
 ## Atur konfigurasi router
 
 1. Buka **Pengaturan → Isolir**.
 2. Pilih router yang akan diatur. Konfigurasi berlaku per router.
-3. Isi nama IP pool, alamat awal/akhir, nama address-list isolir, serta address-list whitelist. Gunakan nilai unik yang sesuai jaringan router.
-4. Pilih URL isolir default BilMan atau URL custom. Tambahkan domain yang perlu tetap diakses pelanggan selama isolir, misalnya domain portal pembayaran dan layanan yang benar-benar diperlukan.
-5. Tinjau preview konfigurasi yang dibuat dari nilai tersebut.
+3. Isi nama kumpulan alamat IP, rentang awal/akhir, serta nama daftar alamat isolir dan daftar alamat yang tetap diizinkan. Gunakan nama yang sesuai dengan jaringan router.
+4. Pilih alamat halaman isolir bawaan BilMan atau masukkan alamat halaman milik tenant. Tambahkan hanya situs yang memang perlu tetap dapat dibuka pelanggan selama isolir.
+5. Tinjau pratinjau aturan yang dibuat dari nilai tersebut.
 6. Tekan **Simpan & Kirim ke Router** dan tunggu hasilnya.
-7. Pastikan halaman menampilkan sukses dan waktu terakhir diterapkan. Jika hanya tersimpan tetapi gagal dikirim, konfigurasi database belum berarti router sudah menerapkannya.
+7. Pastikan halaman menampilkan status berhasil dan waktu penerapan terakhir. Jika pengaturan tersimpan tetapi pengiriman gagal, router belum tentu menerapkan perubahan tersebut.
 
-BilMan membentuk konfigurasi MikroTik yang mencakup pool dan profile isolir, daftar alamat yang diizinkan, DNS, aturan firewall, proxy, dan pengalihan HTTP ke portal. Perubahan ini dapat berinteraksi dengan firewall/NAT yang sudah ada. Periksa urutan rule dan konflik nama sebelum menerapkan di jaringan pelanggan.
+BilMan menyiapkan pengaturan MikroTik yang mencakup kumpulan alamat IP dan profil isolir, daftar alamat yang diizinkan, DNS, firewall, proxy, serta pengalihan halaman web ke portal. Pengaturan baru dapat berpengaruh pada aturan firewall/NAT yang sudah ada. Periksa urutan aturan dan pastikan namanya tidak bertabrakan sebelum menerapkannya.
 
 ## Isolir otomatis dan manual
 
-**Isolir otomatis** mengikuti pengaturan hari dan jadwal pada **Pengaturan → Sistem** serta proses scheduler/cron tenant. Lihat [Jadwal Tagihan, Notifikasi, dan Isolir](/docs/jadwal-tagihan-notifikasi-isolir). Pengaturan hari saja tidak mengeksekusi pekerjaan tanpa scheduler.
+**Isolir otomatis** mengikuti jumlah hari dan jam yang dipilih pada **Pengaturan → Sistem**. Proses jadwal di server tenant juga harus berjalan agar tindakan otomatis dieksekusi. Lihat [Jadwal Tagihan, Notifikasi, dan Isolir](/docs/jadwal-tagihan-notifikasi-isolir).
 
-**Isolir manual** dilakukan dari baris layanan PPPoE melalui aksi isolir. **Buka isolir** mengembalikan profile normal. Aksi ini memerlukan izin pada halaman PPPoE dan router harus dapat dijangkau. Jika layanan pernah diedit, pastikan profile paket normal yang tercatat pada layanan masih benar sebelum melakukan isolir.
+**Isolir manual** dilakukan dari baris layanan PPPoE dengan tombol isolir. **Buka isolir** mengembalikan profil normal. Tindakan ini memerlukan izin pada halaman PPPoE dan router harus dapat dijangkau. Jika layanan pernah diubah, pastikan profil paket normal yang tercatat masih benar sebelum mengisolir pelanggan.
 
-Saat BilMan berhasil mengisolir, profile PPP Secret pada MikroTik dialihkan ke profile isolir, dan informasi profile normal disimpan agar dapat dipulihkan. Ketika pembayaran terkonfirmasi, proses pemulihan dapat mengembalikan profile normal. Jika pembayaran manual dicatat admin, pastikan status layanan juga telah disinkronkan ke router.
+Saat isolir berhasil, BilMan mengganti profil akun PPP pelanggan pada MikroTik ke profil isolir dan menyimpan nama profil sebelumnya agar dapat dipulihkan. Setelah pembayaran dikonfirmasi, BilMan mencoba mengembalikan profil sebelumnya. Jika admin mencatat pembayaran manual, pastikan perubahan status layanan juga berhasil diterapkan pada router.
 
 ## Uji sebelum digunakan luas
 
 1. Pilih satu pelanggan uji yang dapat dipulihkan dengan cepat.
-2. Catat profile normal dan status awalnya di BilMan/MikroTik.
-3. Lakukan isolir manual dan periksa profile PPP Secret pada router.
+2. Catat profil normal dan status awalnya di BilMan/MikroTik.
+3. Lakukan isolir manual dan periksa profil PPP Secret pelanggan pada router.
 4. Pastikan pelanggan hanya dapat membuka portal/tujuan whitelist yang diharapkan.
-5. Buka isolir, kemudian pastikan profile dan koneksi kembali normal.
+5. Buka isolir, kemudian pastikan profil dan koneksi kembali normal.
 6. Uji jadwal otomatis pada lingkungan yang sesuai sebelum mengaktifkannya untuk banyak pelanggan.
 
 ## Jika isolir tidak bekerja
 
 | Gejala | Pemeriksaan |
 | --- | --- |
-| BilMan menunjukkan isolir, tetapi pelanggan tetap online normal | Periksa koneksi router, profile PPP Secret, dan apakah router menerima perubahan. Putuskan sesi aktif bila perlu agar profile baru berlaku pada sesi berikutnya. |
-| Portal isolir tidak terbuka | Periksa IP pool/subnet, DNS, proxy/NAT/firewall, URL portal, dan address-list whitelist. Pastikan rule tidak tertutup rule lain. |
-| Setelah bayar layanan belum pulih | Pastikan tagihan benar-benar berstatus lunas, router online, dan profile normal yang tersimpan masih ada. Periksa log aksi/sinkronisasi sebelum mengulang aksi. |
-| Tombol aksi tidak tersedia | Periksa izin role untuk melihat/mengelola layanan PPPoE. |
-| Status berubah tetapi MikroTik gagal diperbarui | Sambungkan router, periksa kredensial/izin API dan log, lalu ulangi aksi dari BilMan setelah penyebab koneksi diperbaiki. |
+| BilMan menunjukkan isolir, tetapi pelanggan masih mendapat koneksi normal | Periksa koneksi router dan profil akun PPP pelanggan. Jika perlu, putuskan sesi aktif agar profil baru berlaku saat pelanggan tersambung kembali. |
+| Portal isolir tidak terbuka | Periksa rentang IP, DNS, proxy, NAT, firewall, alamat portal, dan daftar alamat yang diizinkan. Pastikan aturan isolir tidak terhalang aturan router lain. |
+| Setelah bayar layanan belum pulih | Pastikan tagihan berstatus lunas, router tersambung, dan profil normal sebelumnya masih tersedia. Periksa catatan tindakan sebelum mencoba lagi. |
+| Tombol aksi tidak tersedia | Periksa apakah peran akun memiliki izin untuk melihat dan mengelola layanan PPPoE. |
+| Status berubah, tetapi router belum berubah | Periksa koneksi router, username/kata sandi API, izin API, dan catatan error. Setelah masalah diperbaiki, ulangi tindakan dari BilMan. |
 
 ## Catatan operasional
 
-- Jangan menerapkan konfigurasi ke semua router sekaligus tanpa meninjau tiap subnet dan rule yang sudah ada.
+- Jangan menerapkan pengaturan ke semua router sekaligus sebelum meninjau jaringan dan aturan yang sudah ada pada masing-masing router.
 - Jangan memakai pool isolir yang tumpang tindih dengan pool pelanggan normal atau jaringan manajemen.
-- Jangan menghapus profile isolir atau profile normal selama pelanggan masih memakai keduanya.
-- Perubahan whitelist dapat membuka akses ke host yang tidak dimaksudkan. Masukkan hanya domain yang diperlukan.
+- Jangan menghapus profil isolir atau profil normal selama pelanggan masih menggunakannya.
+- Daftar alamat yang diizinkan dapat membuka akses ke situs tertentu. Masukkan hanya situs yang diperlukan.
 - Untuk notifikasi Telegram saat PPPoE up/down, lihat [Script Event PPPoE, Hotspot, dan Telegram](/docs/script-event-pppoe-hotspot).

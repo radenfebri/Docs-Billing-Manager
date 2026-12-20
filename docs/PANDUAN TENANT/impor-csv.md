@@ -22,7 +22,7 @@ BilMan memiliki alur CSV yang berbeda untuk pelanggan PPPoE dan data router. Und
 | Pelanggan/layanan PPPoE | Menu CSV pada halaman PPPoE | 5 MB | Impor dapat diproses di latar belakang dan memerlukan router terhubung untuk mengubah akun router. |
 | Profil PPPoE | Router Data CSV | 20 MB | Gunakan template profil PPPoE. |
 | Profil Hotspot | Router Data CSV | 20 MB | Gunakan template profil Hotspot. |
-| User/voucher Hotspot | Router Data CSV atau menu voucher yang tersedia | 20 MB untuk Router Data CSV | Cocokkan profil dan router tujuan. |
+| Akun/voucher Hotspot | Router Data CSV atau menu voucher yang tersedia | 20 MB untuk Router Data CSV | Cocokkan profil dan router tujuan. |
 | IP Pool | Router Data CSV | 20 MB | Periksa nama pool dan router tujuan. |
 
 Daftar jenis impor yang tampil dapat berbeda sesuai izin pengguna dan versi tenant. Batas ukuran mengikuti validasi aplikasi saat ini.
@@ -47,7 +47,7 @@ flowchart TD
 - Simpan file sebagai CSV sesuai format yang diunduh dari BilMan.
 - Jangan menghapus atau mengganti nama header kolom.
 - Periksa encoding, koma pemisah, dan format angka/tanggal.
-- Jalankan impor dalam batch yang bisa ditinjau, terutama pada data besar.
+- Impor data dalam beberapa kelompok yang mudah diperiksa, terutama jika jumlahnya besar.
 - Jangan unggah ulang saat proses sebelumnya masih berjalan.
-- Simpan file asli tenant secara aman sebagai sumber pemulihan.
+- Simpan salinan file asli dengan aman agar dapat digunakan jika perlu memperbaiki hasil impor.
 

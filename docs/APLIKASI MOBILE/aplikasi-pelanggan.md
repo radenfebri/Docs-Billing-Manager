@@ -17,15 +17,15 @@ Aplikasi pelanggan membantu pelanggan tenant melihat informasi akun dan layanan 
 
 ## Melihat tagihan
 
-Masuk menggunakan akun pelanggan yang diberikan atau didaftarkan tenant. Buka menu tagihan untuk memeriksa periode, nominal, jatuh tempo, dan status. Pilih tagihan yang benar sebelum menggunakan instruksi atau kanal pembayaran.
+Masuk menggunakan akun pelanggan yang diberikan atau didaftarkan oleh tenant. Buka menu Tagihan untuk memeriksa periode, jumlah yang harus dibayar, tanggal jatuh tempo, dan status. Pastikan tagihan yang dipilih benar sebelum mengikuti petunjuk pembayaran.
 
 ## Membayar dan melihat bukti
 
-Jika pembayaran online tersedia, ikuti petunjuk pada halaman pembayaran dan tunggu status diperbarui. Untuk pembayaran melalui kanal lain, ikuti prosedur yang diberikan tenant. Simpan bukti pembayaran sampai status tagihan berubah menjadi lunas.
+Jika pembayaran online tersedia, ikuti petunjuk pada halaman pembayaran dan tunggu status berubah. Untuk metode pembayaran lain, ikuti petunjuk tenant. Simpan bukti pembayaran sampai status tagihan berubah menjadi Lunas.
 
 ## Meminta bantuan
 
-Jika menu tiket tersedia, buat tiket dengan ringkasan masalah dan informasi layanan yang relevan. Jangan mengirim password atau kode verifikasi dalam deskripsi tiket.
+Jika menu tiket tersedia, buat tiket dengan ringkasan masalah dan informasi layanan yang relevan. Jangan mengirim kata sandi atau kode verifikasi dalam deskripsi tiket.
 
-Jika nominal atau status belum berubah, tarik untuk menyegarkan halaman, cek kembali koneksi internet, lalu hubungi admin tenant dengan kode tagihan. Jangan membagikan informasi pelanggan lain.
+Jika jumlah atau status belum berubah, tarik layar ke bawah untuk memuat ulang halaman dan periksa koneksi internet. Jika masih sama, hubungi admin tenant dengan kode tagihan. Jangan membagikan informasi pelanggan lain.
 

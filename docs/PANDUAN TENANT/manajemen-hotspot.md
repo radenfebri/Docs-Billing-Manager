@@ -21,7 +21,7 @@ BilMan menyediakan pengelolaan profil Hotspot dan voucher pada router yang terhu
 flowchart LR
   A[Pilih router] --> B[Siapkan profil Hotspot]
   B --> C[Periksa pool dan batas sesi]
-  C --> D[Generate atau tambah voucher]
+  C --> D[Buat atau tambahkan voucher]
   D --> E[Periksa username, profil, harga, dan masa berlaku]
   E --> F[Distribusikan voucher]
 ```
@@ -29,7 +29,7 @@ flowchart LR
 1. Pastikan router yang dituju online.
 2. Buat atau sinkronkan profil Hotspot dengan batas waktu, kuota, atau konfigurasi yang diperlukan tenant.
 3. Pada menu voucher, pilih router dan profil yang benar.
-4. Untuk voucher massal, tinjau jumlah, pola username/password, harga, serta hasil sebelum menyimpan.
+4. Untuk membuat banyak voucher sekaligus, tinjau jumlah, pola username/kata sandi, harga, dan hasil sebelum menyimpan.
 5. Uji satu voucher di jaringan yang sesuai sebelum mendistribusikan satu batch besar.
 
 ## Setelah voucher digunakan

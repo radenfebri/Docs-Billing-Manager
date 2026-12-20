@@ -16,6 +16,22 @@ metadata:
 
 BilMan membantu tenant mengelola pelanggan internet, router, tagihan, pembayaran, dan operasional layanan dari satu panel. Fitur yang terlihat bergantung pada paket layanan dan izin akun yang diberikan administrator tenant.
 
+## Istilah yang sering dipakai
+
+| Istilah | Arti sederhana |
+| --- | --- |
+| Tenant | Akun atau ruang kerja BilMan milik satu usaha. Data tenant terpisah dari tenant lain. |
+| Role/peran | Kelompok tugas pengguna, misalnya Admin atau Operator. |
+| Permission/izin | Hak untuk membuka halaman atau menjalankan tindakan tertentu. |
+| Router | Perangkat jaringan, biasanya MikroTik, yang mengatur koneksi pelanggan. |
+| Sinkronisasi/Sync | Meminta BilMan mengambil atau memperbarui informasi dari perangkat/layanan yang terhubung. |
+| Cache | Salinan data terakhir yang disimpan sementara agar halaman tetap dapat menampilkan informasi saat sumbernya belum bisa dijangkau. |
+| Payment Gateway | Layanan pembayaran online yang memproses transaksi pelanggan. |
+| Penyedia/provider | Perusahaan atau layanan luar yang menangani pesan WhatsApp, pembayaran, atau pengelolaan perangkat. |
+| API | Jalur komunikasi yang dipakai BilMan untuk bertukar data dengan router atau layanan lain. |
+| Callback | Pemberitahuan otomatis dari penyedia pembayaran kepada BilMan setelah status transaksi berubah. |
+| 2FA | Verifikasi dua langkah: kode tambahan yang diminta selain kata sandi saat masuk. |
+
 ## Area utama
 
 | Area | Kegunaan |

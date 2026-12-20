@@ -16,16 +16,16 @@ Gunakan daftar ini sebelum mulai memasukkan pelanggan atau membuat tagihan. Deta
 
 ## Yang perlu disiapkan
 
-1. **Akun tenant aktif.** Pastikan administrator tenant sudah memberi role dan izin yang diperlukan.
+1. **Akun tenant aktif.** Pastikan administrator tenant sudah memberi peran dan izin yang diperlukan. Peran menentukan kelompok tugas; izin menentukan halaman atau tindakan yang dapat digunakan.
 2. **Akses internet dan browser terbaru.** Gunakan koneksi tepercaya, terutama saat mengelola data pelanggan atau pengaturan pembayaran.
 3. **Informasi usaha.** Siapkan nama usaha, kontak, alamat, logo (jika digunakan), mata uang, zona waktu, serta pengaturan pajak yang berlaku.
-4. **Akses router.** Siapkan alamat atau host, port API yang dikonfigurasi, username, dan password khusus untuk BilMan. Router harus dapat dijangkau dari instalasi BilMan.
+4. **Akses router.** Siapkan alamat IP atau nama host, port API, nama pengguna, dan kata sandi khusus untuk BilMan. Server tempat BilMan berjalan harus dapat terhubung ke router.
 5. **Data layanan.** Siapkan nama paket, harga, profil PPPoE/Hotspot, kode billing, tanggal mulai layanan, dan data pelanggan.
-6. **Provider notifikasi atau pembayaran.** Siapkan kredensial dari provider jika fitur WhatsApp atau payment gateway akan dipakai. Kredensial jangan ditaruh di dokumen atau dibagikan melalui chat umum.
+6. **Penyedia pesan atau pembayaran.** Siapkan kunci akses dari penyedia jika fitur WhatsApp atau pembayaran online akan digunakan. Jangan menaruh kunci tersebut di dokumen atau mengirimkannya lewat group umum.
 
 ## Keamanan koneksi router
 
-Router API bukan layanan untuk dibuka bebas ke internet. Minta administrator jaringan membatasi akses API dari alamat sumber yang diperlukan atau gunakan jaringan privat/VPN. Buat akun router khusus dengan hak minimum yang diperlukan, simpan rahasianya di pengaturan BilMan, dan ganti kredensial bila pernah dibagikan.
+Layanan API router tidak boleh dibuka bebas ke internet. Minta administrator jaringan membatasi koneksi hanya dari server tenant atau gunakan jaringan privat/VPN. Buat akun router khusus dengan izin minimum, simpan rahasianya di pengaturan BilMan, dan ganti nama pengguna/kata sandi jika pernah dibagikan.
 
 BilMan dapat memakai port API yang dikonfigurasi tenant. Pastikan port, firewall, rute jaringan, dan kredensial sama-sama benar; port terbuka saja tidak menjamin router bisa tersambung.
 
@@ -44,6 +44,6 @@ BilMan dapat memakai port API yang dikonfigurasi tenant. Pastikan port, firewall
 | Masuk ke BilMan | Dashboard terbuka dan akun memiliki menu yang diperlukan. |
 | Status router | Router terhubung sebelum operasi yang mengubah konfigurasi router. |
 | Profil layanan | Profil pada BilMan sesuai dengan profil yang tersedia pada router. |
-| Periode billing | Bulan dan zona waktu sesuai dengan proses penagihan tenant. |
+| Periode tagihan | Bulan dan zona waktu sesuai dengan proses penagihan tenant. |
 | Notifikasi | Uji satu pesan ke nomor yang dikelola tenant sebelum mengirim massal. |
 

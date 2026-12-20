@@ -27,9 +27,9 @@ Jika tenant menggunakan pengaturan pajak, administrator dapat menentukan status 
 
 Periksa contoh tagihan setelah tarif atau metode harga diubah. Cocokkan:
 
-- apakah harga paket yang dimasukkan sudah termasuk pajak atau belum;
+  - apakah harga paket yang dimasukkan sudah termasuk pajak atau belum;
 - nominal dasar, nominal pajak, dan total yang ditampilkan;
-- hasil yang tercetak pada invoice atau bukti pembayaran.
+- hasil yang tercetak pada tagihan atau bukti pembayaran.
 
 Jika total paket dianggap sudah termasuk pajak, komponen pajak merupakan bagian dari total tersebut. Pastikan cara hitung yang dipakai sesuai dengan opsi BilMan dan kebijakan tenant sebelum tagihan dibuat massal. Untuk keputusan perpajakan, konfirmasikan dengan pihak akuntansi tenant.
 

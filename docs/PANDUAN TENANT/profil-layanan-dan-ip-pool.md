@@ -13,26 +13,26 @@ metadata:
     - router
 ---
 
-Profil layanan dan IP Pool menjadi pilihan saat membuat layanan pada router. Pastikan data di BilMan cocok dengan konfigurasi router tujuan.
+Profil layanan dan IP Pool (kumpulan alamat IP) menjadi pilihan saat membuat layanan pada router. Pastikan data di BilMan cocok dengan pengaturan router tujuan.
 
 ## Profil PPPoE
 
 1. Pilih router yang benar.
 2. Buka **Services → PPPoE Profile**.
-3. Sinkronkan profil router jika daftar belum terbaru.
+3. Pilih **Sync** untuk memperbarui daftar profil jika isinya belum terbaru.
 4. Tambah atau edit profil sesuai opsi yang tersedia, lalu periksa daftar kembali.
 5. Pilih profil tersebut pada layanan PPPoE yang sesuai.
 
 ## Profil Hotspot
 
 1. Buka menu **Hotspot Profile** dan pilih router.
-2. Sinkronkan profil yang tersedia di router atau buat profil sesuai kebijakan tenant.
+2. Pilih **Sync** untuk memperbarui daftar profil dari router, atau buat profil sesuai kebijakan tenant.
 3. Periksa batas waktu, kuota, dan parameter lain pada router sebelum membuat voucher.
 4. Gunakan profil yang sama saat membuat atau mengimpor voucher.
 
 ## IP Pool
 
-Pada menu **IP Pool**, buat atau sinkronkan pool pada router yang benar. Periksa nama, rentang IP, router, dan apakah rentang tersebut sudah dipakai sebelum menyimpan.
+Pada menu **IP Pool**, buat atau perbarui daftar alamat pada router yang benar. Periksa nama, rentang alamat IP, router, dan apakah rentang itu sudah dipakai sebelum menyimpan.
 
 ```mermaid
 flowchart TD
@@ -46,5 +46,5 @@ flowchart TD
   F --> I[Pilih pool sesuai desain jaringan]
 ```
 
-Jangan menghapus profil atau pool yang masih digunakan sebelum memeriksa layanan terkait. Perubahan router memerlukan koneksi yang sehat.
+Jangan menghapus profil atau kumpulan alamat IP yang masih digunakan sebelum memeriksa layanan terkait. Router harus tersambung agar perubahan dapat diterapkan.
 

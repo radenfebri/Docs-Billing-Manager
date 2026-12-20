@@ -13,11 +13,11 @@ metadata:
     - sesi perangkat
 ---
 
-Aplikasi manager memberi akses ke fitur tenant yang diizinkan untuk akun, seperti dashboard, tagihan, layanan, dan menu operasional tertentu. Susunan menu mengikuti role dan ukuran layar.
+Aplikasi manager memberi akses ke fitur tenant yang diizinkan untuk akun, seperti ringkasan, tagihan, layanan, dan menu operasional. Menu yang tampil mengikuti peran pengguna dan ukuran layar.
 
 ## Masuk dan akses fitur
 
-Gunakan akun manager tenant. Login aplikasi dapat dinonaktifkan untuk pengguna tertentu oleh administrator yang memiliki izin. Jika akun tidak bisa masuk, minta administrator memeriksa status akun, role, izin aplikasi, dan sesi perangkat.
+Gunakan akun manager tenant. Administrator yang memiliki izin dapat menonaktifkan login aplikasi untuk pengguna tertentu. Jika tidak bisa masuk, minta administrator memeriksa status akun, peran, izin login aplikasi, dan sesi perangkat.
 
 ## Memuat data terbaru
 
