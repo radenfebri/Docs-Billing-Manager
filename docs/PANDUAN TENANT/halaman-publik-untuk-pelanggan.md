@@ -29,11 +29,11 @@ Tenant dapat menyediakan halaman publik di domain BilMan untuk pelanggan. Halama
 
 **Cek Status** meminta username PPPoE/kode billing dan nomor WhatsApp terdaftar untuk verifikasi. Screenshot ini menampilkan formulir kosong, tanpa data pelanggan.
 
-![Halaman publik Cek Status PPPoE](cek-status-portal.jpg)
+![Halaman publik Cek Status PPPoE](https://raw.githubusercontent.com/radenfebri/Docs-Billing-Manager/v2.5.21/assets/cek-status-portal.jpg)
 
 **Cara Bayar** menampilkan langkah pembayaran PPPoE dan pilihan panduan voucher Hotspot.
 
-![Halaman publik Cara Bayar PPPoE](cara-bayar-pppoe.jpg)
+![Halaman publik Cara Bayar PPPoE](https://raw.githubusercontent.com/radenfebri/Docs-Billing-Manager/v2.5.21/assets/cara-bayar-pppoe.jpg)
 
 ```mermaid
 flowchart LR
