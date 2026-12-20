@@ -1,12 +1,18 @@
 ---
 title: Manajemen PPPoE
-excerpt: Mengelola akun PPPoE, profil layanan, status, dan isolir manual.
 deprecated: false
 hidden: false
-icon: fad fa-house-chimney
+icon: fad fa-network-wired
 metadata:
-  robots: index
+  title: Manajemen PPPoE BilMan
+  description: Mengelola akun PPPoE, profil layanan, status, dan isolir manual.
+  keywords:
+    - PPPoE
+    - layanan pelanggan
+    - isolir manual
+    - MikroTik
 ---
+
 Halaman PPPoE dipakai untuk melihat akun pelanggan dan mengelola layanan yang terhubung ke router. Sebelum melakukan perubahan router, pastikan router dan profil yang dipilih benar.
 
 ## Membuat atau mengubah pelanggan
@@ -48,3 +54,4 @@ Perubahan **username**, **password**, **profil**, **status aktif**, dan **auto-i
 ## Impor pelanggan PPPoE
 
 Gunakan menu CSV PPPoE dan template yang disediakan pada halaman tersebut. Batas file untuk impor pelanggan PPPoE adalah **5 MB**. Router harus tersambung untuk operasi impor yang mengubah akun router. Impor dapat berjalan sebagai proses latar belakang; tunggu status selesai dan tinjau baris yang gagal sebelum mengulang.
+

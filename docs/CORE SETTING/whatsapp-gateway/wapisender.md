@@ -1,12 +1,18 @@
 ---
 title: Hubungkan Wapisender
-excerpt: Mengonfigurasi API Key dan Device Key Wapisender tenant.
 deprecated: false
 hidden: false
-icon: fad fa-3
+icon: fad fa-paper-plane
 metadata:
-  robots: index
+  title: Hubungkan Wapisender dengan BilMan
+  description: Mengonfigurasi API Key dan Device Key Wapisender tenant.
+  keywords:
+    - Wapisender
+    - WhatsApp Gateway
+    - API Key
+    - Device Key
 ---
+
 Gunakan panduan ini jika tenant memilih Wapisender. Pastikan akun dan device pengirim berada di bawah kendali tenant.
 
 ## Langkah koneksi
@@ -32,3 +38,4 @@ flowchart LR
 ## Keamanan dan kendala
 
 Jangan menaruh API Key atau Device Key di repository, tiket publik, atau screenshot. Jika terpapar, rotasi melalui provider. Jika koneksi gagal, periksa Base URL, kedua key, status device, format nomor, kuota, dan log pengiriman.
+

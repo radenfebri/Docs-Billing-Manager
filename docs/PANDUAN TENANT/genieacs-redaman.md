@@ -1,12 +1,19 @@
 ---
 title: GenieACS dan Nilai Redaman
-excerpt: Memahami status perangkat GenieACS dan indikator RX pada tabel perangkat.
 deprecated: false
 hidden: false
-icon: fad fa-3
+icon: fad fa-signal
 metadata:
-  robots: index
+  title: GenieACS dan Nilai Redaman BilMan
+  description: Memahami status perangkat GenieACS dan indikator RX pada tabel perangkat.
+  keywords:
+    - GenieACS
+    - ONT
+    - modem
+    - redaman
+    - RX dBm
 ---
+
 Halaman GenieACS menampilkan data perangkat yang diterima dari integrasi dan cache tenant. Gunakan **Sync** untuk meminta data terbaru. Jika server GenieACS atau perangkat belum mengirim data, nilai dapat kosong atau tertinggal.
 
 ## Membaca nilai RX
@@ -60,3 +67,4 @@ flowchart TD
 **Summon** meminta perangkat berkomunikasi kembali dengan GenieACS; tindakan ini bukan pengganti pemeriksaan koneksi fisik. **Reboot** memulai ulang ONT dan dapat memutus layanan sementara. Gunakan hanya setelah memastikan serial/perangkat yang dipilih benar.
 
 Jika server menjawab **429**, permintaan sedang dibatasi. Tunggu sebentar, periksa status/waktu sinkronisasi, lalu coba sekali lagi bila diperlukan. Hindari klik berulang karena dapat memperpanjang pembatasan.
+

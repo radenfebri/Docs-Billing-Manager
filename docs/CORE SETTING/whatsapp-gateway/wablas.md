@@ -1,12 +1,18 @@
 ---
 title: Hubungkan Wablas
-excerpt: Mengonfigurasi URL server, Secret Key, dan Token Wablas tenant.
 deprecated: false
 hidden: false
-icon: fad fa-2
+icon: fad fa-comments
 metadata:
-  robots: index
+  title: Hubungkan Wablas dengan BilMan
+  description: Mengonfigurasi URL server, Secret Key, dan Token Wablas tenant.
+  keywords:
+    - Wablas
+    - WhatsApp Gateway
+    - Secret Key
+    - Token
 ---
+
 Gunakan panduan ini jika tenant memilih Wablas. Kredensial harus diambil dari akun Wablas tenant yang berwenang.
 
 ## Langkah koneksi
@@ -31,3 +37,4 @@ flowchart LR
 ## Keamanan dan kendala
 
 Jangan gunakan URL atau kredensial tenant lain. Hindari menaruh Secret Key/Token pada screenshot. Jika kredensial terekspos, rotasi dari dashboard Wablas dan perbarui BilMan. Jika pesan tidak terkirim, periksa URL server, koneksi perangkat, format nomor, kuota, dan log provider.
+

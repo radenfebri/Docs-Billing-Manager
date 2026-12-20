@@ -1,30 +1,49 @@
 ---
-title: Spesifikasi & Persyaratan
+title: Persiapan Tenant
 deprecated: false
 hidden: false
-icon: fad fa-cloud-exclamation
+icon: fad fa-clipboard-check
 metadata:
-  title: Spesifikasi & Persyaratan
-  robots: index
-next:
-  pages:
-    - slug: login-lupa-password
-      title: Login & Lupa Password
-      type: basic
+  title: Persiapan Tenant BilMan
+  description: Hal yang perlu disiapkan tenant sebelum mengoperasikan BilMan.
+  keywords:
+    - persiapan tenant
+    - router MikroTik
+    - akun BilMan
 ---
-Agar Billing Manager dapat berkomunikasi dengan jaringan Anda secara sempurna, terdapat beberapa spesifikasi standar yang harus dipenuhi oleh infrastruktur jaringan Anda.
 
-Syarat Wajib Router Mikrotik:
+Gunakan daftar ini sebelum mulai memasukkan pelanggan atau membuat tagihan. Detail menu dapat berbeda sesuai paket dan izin akun.
 
-1. Billing Manager menggunakan protokol API modern yang dioptimalkan untuk Mikrotik RouterOS versi 7 (v7.x), Mikrotik RouterOS versi 6 bisa, akan tetapi yang paling diutamakan pengembangan versi terbaru.&#x20;
-2. Pastikan router Anda sudah di-upgrade ke versi terbaru untuk menjamin kelancaran komunikasi data dan menghindari error timeout.
-3. Konektivitas Jaringan: Router Mikrotik Anda harus dapat diakses dari luar jaringan (Internet) oleh server Billing Manager. Anda bisa menggunakan IP Publik Statis atau layanan VPN Remote (seperti L2TP/SSTP/Wireguard) agar server billing dapat menjangkau router Anda.
-4. Port API Aktif: Layanan API atau API-SSL pada Mikrotik harus dalam keadaan aktif (di menu IP > Services).
+## Yang perlu disiapkan
 
-<br />
+1. **Akun tenant aktif.** Pastikan administrator tenant sudah memberi role dan izin yang diperlukan.
+2. **Akses internet dan browser terbaru.** Gunakan koneksi tepercaya, terutama saat mengelola data pelanggan atau pengaturan pembayaran.
+3. **Informasi usaha.** Siapkan nama usaha, kontak, alamat, logo (jika digunakan), mata uang, zona waktu, serta pengaturan pajak yang berlaku.
+4. **Akses router.** Siapkan alamat atau host, port API yang dikonfigurasi, username, dan password khusus untuk BilMan. Router harus dapat dijangkau dari instalasi BilMan.
+5. **Data layanan.** Siapkan nama paket, harga, profil PPPoE/Hotspot, kode billing, tanggal mulai layanan, dan data pelanggan.
+6. **Provider notifikasi atau pembayaran.** Siapkan kredensial dari provider jika fitur WhatsApp atau payment gateway akan dipakai. Kredensial jangan ditaruh di dokumen atau dibagikan melalui chat umum.
 
-Syarat Operasional Lainnya:
+## Keamanan koneksi router
 
-ℹ️ Nomor WhatsApp aktif yang didedikasikan khusus untuk bot notifikasi ke pelanggan.
+Router API bukan layanan untuk dibuka bebas ke internet. Minta administrator jaringan membatasi akses API dari alamat sumber yang diperlukan atau gunakan jaringan privat/VPN. Buat akun router khusus dengan hak minimum yang diperlukan, simpan rahasianya di pengaturan BilMan, dan ganti kredensial bila pernah dibagikan.
 
-ℹ️ Akun Payment Gateway (opsional) jika Anda ingin menerima pembayaran otomatis melalui Virtual Account, E-Wallet, atau QRIS.
+BilMan dapat memakai port API yang dikonfigurasi tenant. Pastikan port, firewall, rute jaringan, dan kredensial sama-sama benar; port terbuka saja tidak menjamin router bisa tersambung.
+
+## Sebelum impor atau membuat tagihan
+
+- Cocokkan kolom dan format CSV dengan template yang diunduh dari halaman BilMan.
+- Hindari menjalankan impor berulang sebelum status proses sebelumnya selesai diperiksa.
+- Pastikan profil dan router yang dipilih benar.
+- Periksa periode, nominal, pajak, dan tanggal jatuh tempo pada beberapa data terlebih dahulu.
+- Buat backup tenant sesuai prosedur yang tersedia sebelum perubahan massal.
+
+## Pemeriksaan singkat
+
+| Pemeriksaan | Hasil yang diharapkan |
+| --- | --- |
+| Masuk ke BilMan | Dashboard terbuka dan akun memiliki menu yang diperlukan. |
+| Status router | Router terhubung sebelum operasi yang mengubah konfigurasi router. |
+| Profil layanan | Profil pada BilMan sesuai dengan profil yang tersedia pada router. |
+| Periode billing | Bulan dan zona waktu sesuai dengan proses penagihan tenant. |
+| Notifikasi | Uji satu pesan ke nomor yang dikelola tenant sebelum mengirim massal. |
+

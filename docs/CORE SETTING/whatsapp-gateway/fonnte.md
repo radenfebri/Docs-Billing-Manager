@@ -1,12 +1,17 @@
 ---
 title: Hubungkan Fonnte
-excerpt: Mengisi token Fonnte dan menguji pengiriman WhatsApp tenant.
 deprecated: false
 hidden: false
-icon: fad fa-1
+icon: fad fa-message
 metadata:
-  robots: index
+  title: Hubungkan Fonnte dengan BilMan
+  description: Mengisi token Fonnte dan menguji pengiriman WhatsApp tenant.
+  keywords:
+    - Fonnte
+    - WhatsApp Gateway
+    - token
 ---
+
 Gunakan panduan ini jika tenant memilih Fonnte sebagai provider WhatsApp. Susunan menu provider dapat berubah; ambil token dari dashboard resmi Fonnte tenant.
 
 ## Langkah koneksi
@@ -34,3 +39,4 @@ Jika form tenant menerima beberapa token, ikuti pemisah yang diterima form. Jang
 ## Jika pengiriman gagal
 
 Periksa token, status perangkat/provider, format nomor penerima, kuota provider, dan log pengiriman BilMan. Perbarui token hanya dari dashboard resmi. Token yang pernah terekspos harus diganti.
+

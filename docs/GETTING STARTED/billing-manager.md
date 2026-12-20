@@ -1,26 +1,19 @@
 ---
 title: Mengenal BilMan
-excerpt: >-
-  Gambaran umum BilMan untuk tenant dan langkah awal mengatur operasional
-  billing.
+deprecated: false
 hidden: false
 icon: fad fa-house-chimney
 metadata:
-  title: Billing Manager
+  title: Mengenal BilMan
+  description: Gambaran umum BilMan untuk tenant dan langkah awal mengatur operasional billing.
   keywords:
-    - bilman
-    - billman
-    - billing
-    - manager
-    - mikroitk
-    - api
-    - billing mikroitk
-next:
-  pages:
-    - slug: spesifikasi-persyaratan
-      title: Spesifikasi & Persyaratan
-      type: basic
+    - BilMan
+    - Billing Manager
+    - tenant
+    - ISP
+    - RT RW Net
 ---
+
 BilMan membantu tenant mengelola pelanggan internet, router, tagihan, pembayaran, dan operasional layanan dari satu panel. Fitur yang terlihat bergantung pada paket layanan dan izin akun yang diberikan administrator tenant.
 
 ## Area utama
@@ -55,3 +48,4 @@ Mulai dengan [persiapan tenant](/main/docs/spesifikasi-persyaratan), lalu ikuti 
 - Beberapa halaman menampilkan cache terakhir saat router tidak tersedia. Periksa waktu sinkronisasi dan status router sebelum mengubah data jaringan.
 - Tindakan pada router memerlukan router dapat dijangkau oleh BilMan dan akun pengguna mempunyai izin yang sesuai.
 - Gunakan data contoh ketika mencoba impor CSV. Cadangkan data dan tinjau hasil pratinjau sebelum menjalankan perubahan massal.
+

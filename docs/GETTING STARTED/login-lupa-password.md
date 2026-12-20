@@ -1,50 +1,54 @@
 ---
-title: Login & Lupa Password
+title: Masuk dan Keamanan Akun
 deprecated: false
 hidden: false
-icon: fad fa-book-open-reader
+icon: fad fa-shield-halved
 metadata:
-  title: Login & Lupa Password
-  robots: index
-next:
-  pages:
-    - slug: profil-usaha-ppn
-      title: Profil Usaha & PPN
-      type: basic
+  title: Masuk dan Keamanan Akun BilMan
+  description: Cara masuk, memulihkan password, dan menggunakan login QR BilMan.
+  keywords:
+    - login BilMan
+    - lupa password
+    - login QR
+    - sesi perangkat
 ---
-Keamanan data Anda adalah prioritas kami. Halaman Secure Access (Backend) dirancang untuk memastikan hanya staf yang berwenang yang dapat masuk ke dalam sistem.
 
-<br />
+## Masuk dengan password
 
+Masukkan username atau email dan password akun tenant. Jika login ditolak, periksa ejaan, status akun, dan role yang diberikan administrator tenant. Jangan mengirim password atau kode verifikasi kepada orang lain.
 
-<Image src="https://files.readme.io/7e72d79f6a151ab7b7e556ff2f54f5b612e244062b163d6eaade42b205acb073-image.png" framed={true} />
+## Lupa password
 
+Gunakan tautan pemulihan password pada halaman masuk jika tersedia. Ikuti instruksi yang dikirim ke email terdaftar. Jika email tidak diterima, periksa folder spam dan pastikan email akun masih dapat diakses. Hubungi administrator tenant untuk bantuan akun; jangan meminta atau membagikan password lama.
 
-Langkah-langkah Login:
+## Login QR melalui aplikasi
 
-1. Buka tautan (URL) halaman akses admin yang telah diberikan.
-2. Masukkan Username atau Email yang terdaftar.
-3. Masukkan Password Anda.
-4. Selesaikan Verifikasi Keamanan. (Catatan: Sistem menggunakan verifikasi otomatis Cloudflare Turnstile, atau verifikasi perhitungan matematika dasar jika fitur Cloudflare sedang dinonaktifkan).
-5. Klik tombol Masuk ke Dashboard.
+Login QR hanya muncul jika fitur diaktifkan pada pengaturan sistem tenant, izin akun mengizinkannya, dan pengaturan pengguna tidak menonaktifkan fitur tersebut. Administrator dapat mengatur pilihan per pengguna. Pengguna memulai persetujuan dari menu Profil aplikasi BilMan yang sudah login, lalu memindai QR yang tampil di halaman website.
 
+```mermaid
+sequenceDiagram
+  participant W as Website tenant
+  participant A as Aplikasi BilMan
+  participant U as Pengguna
+  W->>W: Tampilkan QR sekali pakai
+  A->>U: Buka menu Scan Login QR Website
+  U->>A: Pindai QR website
+  A->>U: Tampilkan konfirmasi akun dan tujuan login
+  U->>A: Setujui permintaan
+  A->>W: Kirim persetujuan terverifikasi
+  W->>U: Selesaikan login atau minta 2FA jika diwajibkan
+```
 
+QR bersifat sementara dan hanya dapat dipakai sekali. Jika kedaluwarsa, website dapat membuat QR baru; tunggu QR baru tampil, lalu pindai ulang. Pastikan nama domain pada layar website benar dan jangan menyetujui QR yang tidak Anda minta. Login QR tidak menggantikan 2FA bila verifikasi dua langkah diwajibkan oleh akun.
 
+## Sesi perangkat aplikasi
 
-<Image src="https://files.readme.io/c87a5b6f7e4d94c56f83c45c75f7ec9bc3cb928fa40568c5881ef745f630affe-image.png" align="center" framed={true} />
+Jika izin akun tersedia, halaman pengguna dapat menampilkan sesi aplikasi yang masih aktif. Periksa nama perangkat dan waktu aktivitas. Cabut sesi yang tidak dikenal atau gunakan **Logout semua perangkat** bila perlu; perangkat yang dicabut harus login kembali.
 
+### Tips keamanan
 
+- Gunakan password unik dan aktifkan 2FA jika tersedia.
+- Keluar dari akun pada perangkat bersama.
+- Jangan menyetujui permintaan QR jika Anda tidak sedang login ke website.
+- Jika perangkat hilang, minta administrator tenant mencabut sesinya dan meninjau akses pengguna.
 
-<Image src="https://files.readme.io/afc7a0178ee05e8f046fa40aac5e8f91fa436061878207d9c671a5826d56f94c-image.png" align="center" framed={true} />
-
-
-<br />
-
-**Mengatasi Lupa Password**: Jika Anda atau staf Anda lupa kata sandi, tidak perlu panik. Anda bisa meresetnya secara mandiri:
-
-1. Pada halaman Login, klik tautan Lupa Password? yang berada di bawah kolom input.
-2. Masukkan alamat email yang terhubung dengan akun Anda.
-3. Sistem akan mengirimkan Tautan Reset Password secara otomatis melalui Email dan WhatsApp yang terdaftar.
-4. Klik tautan tersebut dan buat password baru Anda.
-
-<br />

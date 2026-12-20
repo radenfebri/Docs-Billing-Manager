@@ -1,14 +1,19 @@
 ---
 title: Halaman Publik untuk Pelanggan
-excerpt: >-
-  Ringkasan halaman publik tenant untuk cek status, Hotspot, pembayaran,
-  speedtest, dan bantuan.
 deprecated: false
 hidden: false
-icon: fad fa-house-chimney
+icon: fad fa-globe
 metadata:
-  robots: index
+  title: Halaman Publik BilMan untuk Pelanggan
+  description: Ringkasan halaman publik tenant untuk cek status, Hotspot, pembayaran, speedtest, dan bantuan.
+  keywords:
+    - cek status
+    - portal pelanggan
+    - Hotspot
+    - cara bayar
+    - bantuan
 ---
+
 Tenant dapat menyediakan halaman publik di domain BilMan untuk pelanggan. Halaman yang terlihat mengikuti fitur dan konfigurasi tenant.
 
 | Halaman | Untuk pelanggan |
@@ -24,11 +29,11 @@ Tenant dapat menyediakan halaman publik di domain BilMan untuk pelanggan. Halama
 
 **Cek Status** meminta username PPPoE/kode billing dan nomor WhatsApp terdaftar untuk verifikasi. Screenshot ini menampilkan formulir kosong, tanpa data pelanggan.
 
-![Halaman publik Cek Status PPPoE](https://files.readme.io/5707edbedffca76394ba0fd671a5a4ae8d09d601d6563c09b222f1f6d0c7240b-cek-status-portal.jpg)
+![Halaman publik Cek Status PPPoE](../assets/cek-status-portal.jpg)
 
 **Cara Bayar** menampilkan langkah pembayaran PPPoE dan pilihan panduan voucher Hotspot.
 
-![Halaman publik Cara Bayar PPPoE](https://files.readme.io/1432b6e120123b6e503b3c3e4f2d1420db13c65de95a2e73504d4ed91414bdc9-cara-bayar-pppoe.jpg)
+![Halaman publik Cara Bayar PPPoE](../assets/cara-bayar-pppoe.jpg)
 
 ```mermaid
 flowchart LR
@@ -42,3 +47,4 @@ flowchart LR
 ```
 
 Pastikan tautan yang dibagikan memakai domain resmi tenant. Jangan meminta pelanggan mengirim password melalui halaman bantuan. Jika status pembayaran belum berubah, minta kode tagihan atau transaksi melalui kanal privat tenant; jangan minta data pelanggan lain.
+

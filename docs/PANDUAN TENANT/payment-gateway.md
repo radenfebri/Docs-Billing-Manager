@@ -1,12 +1,19 @@
 ---
 title: Payment Gateway
-excerpt: Menghubungkan provider pembayaran dan memeriksa callback pembayaran tenant.
 deprecated: false
 hidden: false
-icon: fad fa-house-chimney
+icon: fad fa-credit-card
 metadata:
-  robots: index
+  title: Pengaturan Payment Gateway BilMan
+  description: Menghubungkan provider pembayaran dan memeriksa callback pembayaran tenant.
+  keywords:
+    - payment gateway
+    - iPaymu
+    - Tripay
+    - DOKU
+    - PayHook
 ---
+
 Menu **Pengaturan → Payment Gateway** menyimpan satu provider aktif tenant. Provider yang tampil di form antara lain iPaymu, Tripay, DOKU, dan PayHook. Ketersediaan dan field mengikuti versi aplikasi serta akun provider.
 
 ## Alur konfigurasi
@@ -41,3 +48,4 @@ Untuk iPaymu, Tripay, dan DOKU, pilih **Sandbox** saat menguji bila tersedia. Ga
 - Setelah disimpan, lakukan uji pada transaksi tenant yang aman dan pastikan callback mengubah status tagihan dengan benar.
 - Jangan membagikan tautan pembayaran atau token uji ke publik.
 - Jika transaksi tertahan, periksa log provider dan BilMan sebelum membuat transaksi baru atau menandai tagihan lunas secara manual.
+
