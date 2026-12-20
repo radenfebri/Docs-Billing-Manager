@@ -5,7 +5,9 @@ hidden: false
 icon: fad fa-basket-shopping
 metadata:
   title: Alur Pembayaran Publik PPPoE dan Pembelian Hotspot
-  description: Panduan tenant untuk membantu pelanggan membayar tagihan PPPoE atau membeli voucher Hotspot melalui halaman publik.
+  description: >-
+    Panduan tenant untuk membantu pelanggan membayar tagihan PPPoE atau membeli
+    voucher Hotspot melalui halaman publik.
   keywords:
     - pembayaran PPPoE online
     - bayar tagihan website
@@ -13,7 +15,6 @@ metadata:
     - payment gateway pelanggan
     - halaman pembayaran pelanggan
 ---
-
 Halaman publik menyediakan dua layanan: membayar tagihan PPPoE melalui tautan tagihan dan membeli voucher Hotspot melalui portal. Keduanya memakai penyedia pembayaran yang dipilih pada **Pengaturan → Payment Gateway**, tetapi membuat transaksi yang berbeda. Callback adalah pemberitahuan otomatis dari penyedia kepada BilMan setelah status pembayaran berubah.
 
 ## Alur pembayaran PPPoE
