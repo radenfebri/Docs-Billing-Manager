@@ -17,7 +17,11 @@ Halaman pendukung membantu tenant menyatukan catatan operasional. Data yang tamp
 
 ## Pembukuan
 
-Gunakan Pembukuan untuk meninjau pemasukan dan entri transaksi yang dicatat oleh BilMan. Cocokkan sumber, nominal, tanggal, dan keterkaitannya dengan pembayaran/tagihan. Sebelum ekspor atau menutup periode, tinjau filter tanggal dan jenis transaksi. Pembukuan adalah jejak operasional tenant; jangan menghapus entri untuk memperbaiki tampilan tagihan tanpa memahami dampaknya.
+Gunakan Pembukuan untuk meninjau pemasukan dan entri transaksi yang dicatat oleh BilMan. Cocokkan sumber, nominal, tanggal, saluran pembayaran, penerima, referensi, dan keterkaitannya dengan pembayaran/tagihan.
+
+Tagihan PPPoE yang berstatus **Lunas** disinkronkan sebagai pemasukan. Penjualan voucher Hotspot yang tercatat **Sold** juga dapat disinkronkan sebagai pemasukan. Tagihan **Belum Bayar** atau **Diabaikan** tidak dicatat sebagai pembayaran masuk. Periksa kembali sumber sebelum menambah catatan manual agar transaksi tidak tercatat dua kali.
+
+Pembukuan menyimpan snapshot informasi transaksi dan menggunakan masa simpan default 12 bulan terakhir. Periode retensi dapat mengikuti konfigurasi aplikasi. Sebelum ekspor atau menutup periode, tinjau filter tanggal dan jenis transaksi. Jangan menghapus entri untuk memperbaiki tampilan tagihan tanpa memahami dampaknya.
 
 ## Maps
 

@@ -20,11 +20,7 @@ Halaman GenieACS menampilkan data perangkat yang diterima dari integrasi dan cac
 
 1. Buka **GenieACS → Devices** dan periksa ringkasan status serta waktu sinkronisasi terakhir.
 2. Tekan **Sync** untuk meminta data terbaru, lalu gunakan pencarian atau filter server, status, dan PON.
-3. Pilih perangkat yang sesuai untuk melihat detail atau menjalankan aksi yang diperlukan.
-
-Screenshot berikut menunjukkan lokasi ringkasan, pencarian, dan filter. Kata pencarian contoh tidak cocok dengan perangkat mana pun, sehingga serial dan akun pelanggan tidak tampil.
-
-![Langkah 1–2: ringkasan perangkat GenieACS serta pencarian dan filter](https://raw.githubusercontent.com/radenfebri/Docs-Billing-Manager/v2.5.21/.github/docs-assets/steps/genieacs-device-list.jpg)
+3. Pilih perangkat yang benar berdasarkan server, serial number, dan akun PPP sebelum membuka detail atau menjalankan aksi.
 
 ## Membaca nilai RX
 
@@ -54,6 +50,8 @@ flowchart LR
 ## Saat data tidak sesuai
 
 Periksa waktu sinkronisasi, serial number, akun PPP, status perangkat, dan server GenieACS yang dipilih. Jika nilai RX meragukan, cocokkan dengan data ONT/OLT atau pengukuran teknisi sebelum melakukan tindakan jaringan.
+
+Jika PPPoE pelanggan belum terhubung dengan perangkat, cocokkan username PPP dan kode billing, lalu gunakan pemilihan layanan PPPoE pada form edit perangkat. Panduan rinci tersedia pada [Menghubungkan PPPoE dengan GenieACS](/docs/menghubungkan-pppoe-genieacs).
 
 ## Alur server dan perangkat
 

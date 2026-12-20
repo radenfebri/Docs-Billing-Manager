@@ -19,9 +19,6 @@ Gunakan panduan ini jika tenant memilih Wapisender. Pastikan akun dan device pen
 
 1. Siapkan API Key dan Device Key dari dashboard Wapisender tenant.
 2. Di BilMan, buka **Pengaturan → WhatsApp Gateway** dan pilih **Wapisender**.
-
-   ![Langkah 2: form Wapisender dengan kolom credential kosong](https://raw.githubusercontent.com/radenfebri/Docs-Billing-Manager/v2.5.21/.github/docs-assets/steps/whatsapp-wapisender-config.jpg)
-
 3. Periksa Base URL yang ditampilkan BilMan. Field ini hanya untuk dilihat; jangan mencoba menggantinya. Masukkan API Key dan Device Key pada field masing-masing.
 4. Simpan lalu gunakan aksi uji koneksi/pesan jika tersedia.
 5. Uji pengiriman ke nomor internal tenant sebelum mengirim notifikasi atau blast ke pelanggan.
