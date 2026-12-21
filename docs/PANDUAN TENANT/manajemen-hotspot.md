@@ -40,3 +40,4 @@ Periksa status, waktu mulai/berakhir, dan data sesi pada halaman voucher. Jika t
 
 Pastikan router online, profil tersedia, data CSV sesuai template, dan akun memiliki izin. Untuk perubahan router, hasil UI dapat bergantung pada koneksi dan respons router; cek status proses sebelum mencoba ulang.
 
+Untuk mengatur harga tiap profil Hotspot dan memahami penggunaan harga pada voucher, lihat panduan [Harga Paket](/docs/harga-paket).
