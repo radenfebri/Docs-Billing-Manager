@@ -94,6 +94,17 @@ Jangan memakai satu akun bersama untuk beberapa petugas. Akun terpisah membuat l
 
 Di profil akun, pengguna dengan izin `users.mobile_login.manage` dapat mengatur login aplikasinya sendiri. Admin dengan izin yang sama dapat mengubah pengaturan dari form edit pengguna. Sebelum menonaktifkan login aplikasi, pastikan pengguna memiliki cara lain untuk bekerja atau admin dapat mengaktifkannya kembali.
 
+## OTP login pelanggan di aplikasi mobile
+
+Pengaturan **OTP login aplikasi mobile** berada di **Pengaturan Sistem** dan mengatur verifikasi login pelanggan:
+
+| Pilihan  | Hasil                                                                                                                         |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Aktif    | Pelanggan memasukkan kode WhatsApp setiap kali login di aplikasi mobile. Kode berlaku 5 menit dan hanya dapat dipakai sekali. |
+| Nonaktif | Pelanggan masuk memakai nomor WhatsApp terdaftar dan kode billing, tanpa langkah OTP.                                         |
+
+Pengaturan ini dapat diubah oleh pengguna yang memiliki izin auth_client_otp.manage. Perubahan berlaku untuk login berikutnya dan tidak mencabut sesi aplikasi pelanggan yang sudah aktif. Sebaiknya OTP tetap aktif untuk menambah perlindungan akun.
+
 ## Login QR dari aplikasi ke website
 
 Login QR memungkinkan pengguna menyetujui login website dari aplikasi manager yang sudah masuk. Fitur ini hanya tersedia jika tiga hal mengizinkan: **pengaturan global**, **pengaturan pengguna**, dan **izin penggunaan QR**.
@@ -140,4 +151,3 @@ Jika ada login dari perangkat yang tidak dikenal:
 5. Periksa log login dan tindakan bisnis untuk menentukan tindakan lanjutan.
 
 Jangan menempelkan kata sandi, token API, kunci rahasia gateway, QR login, atau informasi sesi ke tiket publik atau dokumentasi.
-
