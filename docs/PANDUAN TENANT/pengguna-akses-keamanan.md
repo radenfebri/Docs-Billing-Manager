@@ -5,6 +5,24 @@ hidden: false
 icon: fad fa-user-shield
 metadata:
   title: Pengguna, Role, Izin, dan Keamanan Akun BilMan
+  description: >-
+    Mengatur akun tenant, hak akses, QR login, login aplikasi, dan sesi
+    perangkat.
+  keywords:
+    - manajemen pengguna
+    - role dan permission
+    - sesi perangkat
+    - login mobile
+    - QR login
+    - keamanan akun
+---
+---
+title: Pengguna, Izin, dan Sesi Perangkat
+deprecated: false
+hidden: false
+icon: fad fa-user-shield
+metadata:
+  title: Pengguna, Role, Izin, dan Keamanan Akun BilMan
   description: Mengatur akun tenant, hak akses, QR login, login aplikasi, dan sesi perangkat.
   keywords:
     - manajemen pengguna
