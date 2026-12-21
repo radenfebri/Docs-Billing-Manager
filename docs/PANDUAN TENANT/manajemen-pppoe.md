@@ -73,3 +73,4 @@ Unduh template dari menu impor PPPoE agar nama kolom sesuai versi BilMan. Batas 
 
 BilMan dapat mencocokkan PPPoE ke perangkat GenieACS dari kode billing/tag atau username PPP. Untuk langkah lengkap dan pemecahan masalah, lihat [Menghubungkan PPPoE dengan GenieACS](/docs/menghubungkan-pppoe-genieacs).
 
+Untuk menetapkan nominal setiap profil PPPoE dan memahami dampaknya pada tagihan belum lunas, lihat panduan [Harga Paket](/docs/harga-paket).
