@@ -12,6 +12,20 @@ metadata:
     - login QR
     - sesi perangkat
 ---
+---
+title: Masuk dan Keamanan Akun
+deprecated: false
+hidden: false
+icon: fad fa-shield-halved
+metadata:
+  title: Masuk dan Keamanan Akun BilMan
+  description: Cara masuk, memulihkan kata sandi, dan menggunakan login QR BilMan.
+  keywords:
+    - login BilMan
+    - lupa password
+    - login QR
+    - sesi perangkat
+---
 
 ## Masuk dengan kata sandi
 
